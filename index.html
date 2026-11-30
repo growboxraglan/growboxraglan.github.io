@@ -29,7 +29,7 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 .wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
 .sec{padding:clamp(70px,10vw,140px) 0}
 h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.05}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.02em;line-height:1}
+h2{font-family:var(--sans);font-weight:600;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.035em;line-height:1.08}  /* AMEND: all section headings */
 .lede{color:var(--mute);max-width:60ch;margin-top:20px;font-size:1.08rem}
 .btn{display:inline-block;padding:14px 24px;border-radius:100px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;transition:background .3s,transform .3s var(--ease)}
 .btn:hover{background:var(--accent);transform:translateY(-2px)}
@@ -110,7 +110,8 @@ code{background:#fbefd0;border-radius:4px;padding:1px 6px;font-size:.9em}
 @media(max-width:900px){.how-grid{grid-template-columns:1fr}.stage{top:64px;height:auto;padding:12px 0;background:var(--panel);z-index:5}.frames{aspect-ratio:16/10}.steps article{min-height:70svh}}
 
 /* trigger demo */
-.demo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:70px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,40px)}
+.demo-head{margin-top:clamp(90px,12vw,150px)}
+.demo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:50px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,40px)}
 .demo h3{font-size:1.3rem;margin-bottom:10px}
 .dnote{color:var(--mute);font-size:15px;margin-bottom:16px}
 .trig{display:grid;gap:8px}
@@ -241,10 +242,12 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mute);font-si
   </div>
 
   <!-- TRIGGER DEMO: edit the SCENARIOS list in the script at the bottom -->
+  <div class="demo-head">
+    <h2>Pick a trigger. Watch the busywork go.</h2>
+    <p class="lede">[PLACEHOLDER: one sentence explaining the demo]</p>
+  </div>
   <div class="demo" id="demo">
     <div>
-      <h3>Pick a trigger. Watch the busywork go.</h3>
-      <p class="dnote">[PLACEHOLDER: one sentence explaining the demo]</p>
       <div class="trig" id="trig"></div>
       <div class="runrow"><button class="btn" id="run" type="button">Run scenario</button><div class="stats"><output id="clock">0.0s</output><span id="count">0 of 5 steps</span></div></div>
     </div>
