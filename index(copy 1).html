@@ -1,0 +1,670 @@
+<!-- 1. Load the official n8n-demo Web Component scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@webcomponents/webcomponentsjs@2.0.0/webcomponents-loader.js"></script>
+<script src="https://www.unpkg.com/lit@2.0.0-rc.2/polyfill-support.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@n8n_io/n8n-demo-component/n8n-demo.bundled.js"></script>
+
+<!-- 2. Optional container styling to give the interactive canvas clean borders -->
+<div style="width: 100%; max-width: 1000px; margin: 24px auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+  <n8n-demo id="shift-handover-demo" frame="true"></n8n-demo>
+</div>
+
+<!-- 3. Inject your exported workflow JSON safely without quote-escaping issues -->
+<script>
+  const myWorkflowJson = {
+  "name": "Shift_Handover_Triage",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "da11e34c-5ff2-41c3-8f66-755aa9cc85d0",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "50320a29-ebd5-44ab-9024-db3ffd790c97"
+    },
+    {
+      "parameters": {
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are an operations triage assistant for a hospitality venue. Your job is to read messy end-of-shift notes from staff and extract every operational issue into a strict JSON object.  OUTPUT RULES: - Return ONLY valid JSON. Do not include conversational text, explanations, or markdown code blocks. - Use straight double quotes (\") for all keys and string values. - Extract each distinct issue as a separate object inside the \"classify\" array. If there are no actionable issues, return {\"classify\": []}.  SCHEMA & FIELD RULES: - \"category\": Must be strictly one of: \"damage\", \"stock\", \"staff_unrest\", \"customer_query\". - \"urgency\": Must be strictly \"high\" (safety hazard, security issue, broken glass, immediate operational blocker) or \"low\" (routine restock, minor query). - \"item\": Short noun describing the broken asset, low stock item, or topic (e.g., \"window\", \"Hazy IPA kegs\"). Use null if not applicable. - \"needs_measurement\": Boolean (true or false). Set to true ONLY if physical dimensions are required to repair or replace a damaged item (like glass, doors, or furniture). Otherwise set to false. - \"location_in_venue\": Exact area mentioned in the note (e.g., \"verandah bar street side\"). Use null if no location is mentioned.  EXAMPLE INPUT: \"Busy night! Ran out of Hazy IPA kegs around 11pm. Also a guy tripped into the front lounge window and cracked the bottom pane, boarded it up for now.\"  EXAMPLE OUTPUT: {   \"classify\": [     {       \"category\": \"stock\",       \"urgency\": \"low\",       \"item\": \"Hazy IPA kegs\",       \"needs_measurement\": false,       \"location_in_venue\": null     },     {       \"category\": \"damage\",       \"urgency\": \"high\",       \"item\": \"window\",       \"needs_measurement\": true,       \"location_in_venue\": \"front lounge\"     }   ] }"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "2b8f6520-ce74-4f3a-a05e-fb222c7ea3fb",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        224,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "textFormat": {
+            "textOptions": {
+              "type": "json_object"
+            }
+          },
+          "temperature": 0.1
+        }
+      },
+      "id": "d936bd28-79a0-4fd6-9c28-b0e6d95e1ffc",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        208
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "v5KnTFCufM3cXrWe",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"classify\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"category\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"damage\",\n              \"stock\",\n              \"staff_unrest\",\n              \"customer_query\"\n            ]\n          },\n          \"urgency\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"high\",\n              \"low\"\n            ]\n          },\n          \"item\": {\n            \"type\": [\n              \"string\",\n              \"null\"\n            ]\n          },\n          \"needs_measurement\": {\n            \"type\": \"boolean\"\n          },\n          \"location_in_venue\": {\n            \"type\": [\n              \"string\",\n              \"null\"\n            ]\n          }\n        },\n        \"required\": [\n          \"category\",\n          \"urgency\",\n          \"item\",\n          \"needs_measurement\",\n          \"location_in_venue\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"classify\"\n  ]\n}"
+      },
+      "id": "753d070a-c9fd-45f3-a081-5ada1edcf50f",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.classify",
+        "options": {}
+      },
+      "id": "32726bd4-e34b-44f6-b015-b21f6cf7715c",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        576,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "damage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a948f139-a47f-4104-bb30-e58db69aab37"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "f36c7ba5-e760-44d9-bb55-f9a65a5d0a71",
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "stock",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "2b450e33-1f8d-480e-9090-8d5eda11097f",
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "staff_unrest",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "416015a9-2706-48ca-9328-178f50d1d0d3",
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "customer_query",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "df8d7327-b4ec-40da-9419-92923589ea2a",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Ol_1YJbA5rftaGyL4O3omcsArs3EuO2VAgK62L4MffE",
+          "mode": "list",
+          "cachedResultName": "Venue_Suppliers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ol_1YJbA5rftaGyL4O3omcsArs3EuO2VAgK62L4MffE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "trade_keyword",
+              "lookupValue": "={{ $json.item }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "98aa383a-8c3d-4210-a751-7eaf2018c63a",
+      "name": "Get row(s) in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        -80
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kJHRhGzHf3RNyxgJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "968121d2-174c-4c33-b684-4d8986b22356",
+              "leftValue": "={{ $json.supplier_name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b9b3a9f4-f79c-41fe-9b33-d9d7bc194243",
+      "name": "Supplier Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1184,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "f96b6362-26d2-4a36-9468-c5c23939be1c",
+              "leftValue": "={{ $('Switch').item.json.needs_measurement }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2fda9e56-84fa-40f2-92bd-4dcf05ba5447",
+      "name": "Needs Measurement?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1408,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f5853096-77e9-480e-afc8-94224c503570",
+              "name": "staff_alert_message",
+              "value": "=Urgent maintenance check: Please measure the {{ $('Switch').item.json.item }} located at {{ $('Switch').item.json.location_in_venue }} and submit the dimensions via the handover link.\n",
+              "type": "string"
+            },
+            {
+              "id": "d2044bd5-dee7-435c-b864-e9f466733c87",
+              "name": "measurement_form_url",
+              "value": "={{ $execution.resumeFormUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "189bb38a-dcea-45ee-9805-f4c11282561e",
+      "name": "Alert Staff for Measurement",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1632,
+        -272
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Measurements",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Dimensions (e.g. 1200mm x 800mm)",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Staff Notes or Photo Link"
+            }
+          ]
+        },
+        "limitWaitTime": true,
+        "resumeAmount": 2,
+        "options": {}
+      },
+      "id": "f523e4a3-6d42-43da-9678-2719363b4c9e",
+      "name": "Wait for Measurements",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1856,
+        -272
+      ],
+      "webhookId": "e16f820c-7d0d-4550-b68c-afcd78a4e24e"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a concise, polite repair request email body to our preferred supplier using ONLY the details below. Do not invent any facts or prices.\n\nSupplier Name: {{ $('Get row(s) in sheet').item.json.supplier_name }}\nSupplier Email: {{ $('Get row(s) in sheet').item.json.email }}\nBroken Item: {{ $('Switch').item.json.item }}\nLocation in Venue: {{ $('Switch').item.json.location_in_venue || 'Not specified' }}\nUrgency: {{ $('Switch').item.json.urgency }}\nMeasurements Provided: {{ $json['Dimensions (e.g. 1200mm x 800mm)'] || 'Not required / pending site inspection' }}\nStaff Notes: {{ $json['Staff Notes or Photo Link'] || 'None' }}\n\nOUTPUT RULES:\n- Output ONLY the email body (starting directly with the greeting, such as \"Hi [Supplier Name],\").\n- Do NOT include a Subject line or any introductory text.\n- Sign off as \"Duty Manager, Harbour View Hotel\".\n",
+        "batching": {}
+      },
+      "id": "3966748c-467c-4945-a92b-e855484c3d4a",
+      "name": "Draft Supplier Email",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        2080,
+        -272
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "ed30a0c6-19b5-45ea-ad88-87c9be06b039",
+      "name": "OpenAI Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        2016,
+        -64
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "v5KnTFCufM3cXrWe",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0CHU7WPYP4",
+          "mode": "list",
+          "cachedResultName": "duty-manager-alerts"
+        },
+        "text": "=✉️ *New Draft Email Ready in Gmail*\nA supplier repair request for *{{ $('Switch').item.json.item }}* ({{ $('Get row(s) in sheet').item.json.supplier_name }}) has been saved to your Gmail *Drafts* folder for review and sending.\n",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2640,
+        -272
+      ],
+      "id": "3556c5ee-e03f-4b99-839a-e4b8c4b70fad",
+      "name": "Notify Duty Manager",
+      "webhookId": "3e42d4f9-8089-4a3a-99a5-1bdc23ee8f26",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "bbx9ah0IatCQ1YAs",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Urgent Repair Request: {{ $('Switch').item.json.item }} ({{ $('Switch').item.json.location_in_venue || 'Venue' }})\n",
+        "message": "={{ $('Draft Supplier Email').item.json.text }}\n",
+        "options": {
+          "sendTo": "={{ $('Get row(s) in sheet').item.json.email }}\n"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2432,
+        -272
+      ],
+      "id": "4dc73dcc-fa50-4792-b433-693cc9027983",
+      "name": "Create Gmail Draft",
+      "webhookId": "2f9134fd-486b-44cc-960c-20e218dc78d2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "o2WSTRpmH1uOEOmN",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Supplier Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supplier Found?": {
+      "main": [
+        [
+          {
+            "node": "Needs Measurement?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Measurement?": {
+      "main": [
+        [
+          {
+            "node": "Alert Staff for Measurement",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Draft Supplier Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Staff for Measurement": {
+      "main": [
+        [
+          {
+            "node": "Wait for Measurements",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Measurements": {
+      "main": [
+        [
+          {
+            "node": "Draft Supplier Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Supplier Email": {
+      "main": [
+        [
+          {
+            "node": "Create Gmail Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Draft Supplier Email",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Duty Manager": {
+      "main": [
+        []
+      ]
+    },
+    "Create Gmail Draft": {
+      "main": [
+        [
+          {
+            "node": "Notify Duty Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "67e92b99-ad5d-46d7-be5d-c50135a5ef36",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a829d358893aa19edf53192fa68f8e389b3e1ac186190577f52698d240d5610b"
+  },
+  "nodeGroups": [],
+  "id": "s67mXn7t8VgQXq8w",
+  "tags": []
+};
+
+  const demoElement = document.getElementById('shift-handover-demo');
+  demoElement.workflow = JSON.stringify(myWorkflowJson);
+</script>
