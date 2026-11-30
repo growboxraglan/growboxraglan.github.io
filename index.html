@@ -46,7 +46,21 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,4rem);let
 .nav ul a{display:inline-block;padding:12px 22px;border:1pt solid var(--ink);border-radius:100px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;transition:background .3s,color .3s}
 .nav ul a:hover{background:rgba(20,32,43,.07)}
 .nav ul a.active{background:var(--ink);color:#fff}
-@media(max-width:860px){.nav ul{display:none}}
+/* hamburger menu + mobile Get in touch: AMEND the 767px below to change the breakpoint */
+.burger{display:none;width:46px;height:46px;border:1pt solid var(--ink);border-radius:50%;place-items:center;align-content:center;gap:5px}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s var(--ease),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hero-contact{display:none;margin-top:26px}
+@media(max-width:767px){
+  .nav>.wrap>.btn{display:none}
+  .burger{display:grid}
+  .nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:10px;padding:18px var(--pad) 24px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex;animation:open .3s var(--ease)}
+  .nav ul a{display:block;text-align:center}
+  .hero-contact{display:inline-block}
+}
 
 /* hero: headline slides up once on load (the one load animation) */
 .hero{padding:clamp(80px,11vw,150px) 0 clamp(60px,8vw,100px)}
@@ -160,8 +174,9 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mute);font-si
 
 <nav class="nav" aria-label="Main"><div class="wrap">
   <a class="logo" href="#top">Agency <i>&amp;</i> Loop</a>
-  <ul><li><a href="#services">Services</a></li><li><a href="#how">How it Works</a></li><li><a href="#about">About</a></li></ul>
+  <ul id="menu"><li><a href="#services">Services</a></li><li><a href="#how">How it Works</a></li><li><a href="#about">About</a></li></ul>
   <a class="btn" href="#contact">Get in touch</a>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -171,6 +186,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mute);font-si
   <p>I design calm, human-in-the-loop operations workflows that take repetitive inbox and admin noise off your plate—without handing your customer relationships or decision-making over to an unaccountable black box.</p>
   <div class="cta"><!-- <a class="btn" href="#contact">Book a Free 20-Min Workflow Chat</a> --><a class="link" href="#how">Explore Live Workflow Blueprints ↓</a></div>
   <p class="trust">15 years of UX practice • Built on the tools your team already uses • Zero software lock-in</p>
+    <a class="btn hero-contact" href="#contact">Get in touch</a>
   </div>
   <div class="ph hero-img">[Hero image placeholder]</div>
 </div></header>
@@ -298,6 +314,14 @@ function show(i){frames.forEach((f,k)=>f.classList.toggle('on',k===i));steps.for
 show(0);
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
 steps.forEach(x=>so.observe(x));
+
+/* hamburger menu */
+const burger=$('#burger'),menu=$('#menu');
+const closeMenu=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded','false')};
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+menu.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+addEventListener('resize',()=>{if(innerWidth>767)closeMenu()});
 
 /* menu pills: highlight the pill for the section currently on screen */
 const pills=$$('.nav ul a');
