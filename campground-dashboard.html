@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campground Operations Hub — Agency &amp; Loop</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --ink: #16211d;
+      --muted: #5a6b64;
+      --border: #d8e2dc;
+      --brand: #1d5b44;
+      --brand-hover: #154533;
+      --brand-soft: #e9f3ef;
+      --avail: #227855;
+      --avail-bg: #eaf7f1;
+      --occ: #2d5a7b;
+      --occ-bg: #ebf3f9;
+      --long: #6d4c9c;
+      --long-bg: #f3eefb;
+      --alert: #b83227;
+      --alert-bg: #fdf0ef;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: var(--brand);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    h1 { font-size: 18px; font-weight: 700; }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    button:hover { background: var(--bg); }
+    button.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    button.primary:hover { background: var(--brand-hover); }
+
+    .config-panel {
+      background: var(--brand-soft);
+      border-bottom: 1px solid #c7dcd3;
+      padding: 12px 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+    .config-panel.hidden { display: none; }
+    .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 240px; }
+    .field label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--brand); }
+    .field input {
+      padding: 8px 10px;
+      border: 1px solid #b8d1c6;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .kpi .label { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi .val { font-size: 24px; font-weight: 700; margin-top: 2px; }
+    .kpi.alert .val { color: var(--alert); }
+    .kpi.avail .val { color: var(--avail); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .search-input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      min-width: 220px;
+    }
+
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 10px;
+    }
+    .site-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+      border-top: 4px solid var(--avail);
+    }
+    .site-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .site-card.occupied { border-top-color: var(--occ); background: #fcfdfe; }
+    .site-card.long-term { border-top-color: var(--long); background: #fdfcff; }
+    .site-card.overdue { border-top-color: var(--alert); background: var(--alert-bg); }
+
+    .site-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .site-id { font-weight: 700; font-size: 13.5px; }
+    .pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--avail-bg);
+      color: var(--avail);
+    }
+    .occupied .pill { background: var(--occ-bg); color: var(--occ); }
+    .long-term .pill { background: var(--long-bg); color: var(--long); }
+    .overdue .pill { background: var(--alert); color: #fff; }
+
+    .site-cat { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+    .site-guest { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .site-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .assistant-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 105px);
+      min-height: 520px;
+      position: sticky;
+      top: 78px;
+    }
+    .assistant-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .assistant-header h2 { font-size: 15px; font-weight: 700; }
+    .assistant-header p { font-size: 12px; color: var(--muted); }
+
+    .quick-prompts {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #fafcfb;
+    }
+    .quick-prompts button {
+      font-size: 11.5px;
+      padding: 5px 9px;
+      border-radius: 99px;
+      background: #fff;
+    }
+
+    .chat-log {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 8px;
+      max-width: 90%;
+      white-space: pre-wrap;
+    }
+    .msg.bot { background: var(--bg); align-self: flex-start; border: 1px solid var(--border); }
+    .msg.user { background: var(--brand); color: #fff; align-self: flex-end; }
+
+    .chat-input-row {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="badge">Agency &amp; Loop</span>
+      <h1>Campground Operations Hub</h1>
+    </div>
+    <div class="header-actions">
+      <span id="gatePinBadge" style="font-size:12.5px; font-weight:600; color:var(--brand); background:var(--brand-soft); padding:6px 10px; border-radius:6px;">Gate PIN: —</span>
+      <button id="refreshBtn" type="button">Refresh Data</button>
+      <button id="toggleConfigBtn" class="primary" type="button">n8n URLs</button>
+    </div>
+  </header>
+
+  <div class="config-panel" id="configPanel">
+    <div class="field">
+      <label>Live Sites Webhook URL (GET)</label>
+      <input type="text" id="sitesApiUrl" placeholder="Paste your n8n /webhook/campground-sites Production URL" />
+    </div>
+    <div class="field">
+      <label>Manager AI Agent Chat Webhook URL</label>
+      <input type="text" id="chatApiUrl" placeholder="Paste your n8n /chat Production URL" />
+    </div>
+    <button id="saveConfigBtn" class="primary" type="button">Save &amp; Load Sites</button>
+  </div>
+
+  <div class="layout">
+    <main>
+      <div class="kpis">
+        <div class="kpi avail"><div class="label">Available Now</div><div class="val" id="kpiAvail">—</div></div>
+        <div class="kpi"><div class="label">Short-Term Occupied</div><div class="val" id="kpiShort">—</div></div>
+        <div class="kpi"><div class="label">Long-Term Stays</div><div class="val" id="kpiLong">—</div></div>
+        <div class="kpi alert"><div class="label">Overdue / Due Today</div><div class="val" id="kpiOverdue">—</div></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters">
+          <button type="button" class="filter-btn active" data-filter="ALL">All Spaces (100)</button>
+          <button type="button" class="filter-btn" data-filter="AVAILABLE">Available</button>
+          <button type="button" class="filter-btn" data-filter="OVERDUE">Overdue / Due Out</button>
+          <button type="button" class="filter-btn" data-filter="LONG">Long-Term</button>
+          <button type="button" class="filter-btn" data-filter="Powered">Powered</button>
+          <button type="button" class="filter-btn" data-filter="Non-Powered">Non-Powered</button>
+          <button type="button" class="filter-btn" data-filter="Cabin">Cabins</button>
+        </div>
+        <input type="text" class="search-input" id="searchBox" placeholder="Search site, guest, or rego..." />
+      </div>
+
+      <div class="site-grid" id="siteGrid">
+        <div style="grid-column: 1/-1; padding: 30px; text-align: center; color: var(--muted); background: #fff; border-radius: 8px; border: 1px solid var(--border);">
+          Paste your <strong>Live Sites Webhook URL</strong> into the green bar above and click <strong>Save &amp; Load Sites</strong>.
+        </div>
+      </div>
+    </main>
+
+    <aside class="assistant-box">
+      <div class="assistant-header">
+        <h2>Pocket Park Assistant</h2>
+        <p>Ask live questions or check out a site (human-confirmed)</p>
+      </div>
+      <div class="quick-prompts">
+        <button type="button" data-prompt="Which powered sites are available right now?">Free powered sites</button>
+        <button type="button" data-prompt="Are any short-term guests overdue for checkout today?">Check overstays</button>
+        <button type="button" data-prompt="What is the current gate PIN?">Current gate PIN</button>
+      </div>
+      <div class="chat-log" id="chatLog">
+        <div class="msg bot">Kia ora! Paste your n8n URLs in the green bar above, or tap any site card on the left once loaded.</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Ask about a site, rego, or checkout..." />
+        <button id="sendChatBtn" class="primary" type="button">Send</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    let allSites = [];
+    let currentFilter = 'ALL';
+    const sessionId = 'mgr-' + Math.random().toString(36).slice(2, 10);
+
+    function getStored(key) {
+      try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
+    }
+    function setStored(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function parseNzDate(nzStr) {
+      if (!nzStr || !String(nzStr).includes('-')) return null;
+      const [dd, mm, yyyy] = String(nzStr).trim().split('-').map(Number);
+      return new Date(yyyy, mm - 1, dd);
+    }
+
+    function isOverdueOrDueToday(site) {
+      if (site.Status !== 'Occupied' || site.Stay_Type !== 'Short-Term') return false;
+      const out = parseNzDate(site.Checkout_Date);
+      if (!out) return false;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return out <= today;
+    }
+
+    async function fetchLiveSites() {
+      const url = document.getElementById('sitesApiUrl').value.trim() || getStored('n8n_sites_url');
+      if (!url) {
+        document.getElementById('configPanel').classList.remove('hidden');
+        return;
+      }
+      const grid = document.getElementById('siteGrid');
+      grid.innerHTML = '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);">Loading live sites from Google Sheets...</div>';
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        allSites = data.sites || [];
+        if (data.settings && data.settings.Current_Gate_PIN) {
+          document.getElementById('gatePinBadge').textContent = 'Gate PIN: ' + data.settings.Current_Gate_PIN;
+        }
+        updateKPIs();
+        renderSites();
+      } catch (err) {
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--alert);background:var(--alert-bg);border-radius:8px;">Error loading sites: ' + err.message + '</div>';
+      }
+    }
+
+    function updateKPIs() {
+      const avail = allSites.filter(s => s.Status === 'Available').length;
+      const shortOcc = allSites.filter(s => s.Status === 'Occupied' && s.Stay_Type === 'Short-Term').length;
+      const longOcc = allSites.filter(s => s.Status === 'Occupied' && s.Stay_Type === 'Long-Term').length;
+      const overdue = allSites.filter(isOverdueOrDueToday).length;
+
+      document.getElementById('kpiAvail').textContent = avail;
+      document.getElementById('kpiShort').textContent = shortOcc;
+      document.getElementById('kpiLong').textContent = longOcc;
+      document.getElementById('kpiOverdue').textContent = overdue;
+    }
+
+    function renderSites() {
+      const q = document.getElementById('searchBox').value.toLowerCase().trim();
+      const grid = document.getElementById('siteGrid');
+
+      const filtered = allSites.filter(s => {
+        if (currentFilter === 'AVAILABLE' && s.Status !== 'Available') return false;
+        if (currentFilter === 'OVERDUE' && !isOverdueOrDueToday(s)) return false;
+        if (currentFilter === 'LONG' && s.Stay_Type !== 'Long-Term') return false;
+        if (['Powered', 'Non-Powered', 'Cabin'].includes(currentFilter) && s.Category !== currentFilter) return false;
+
+        if (q) {
+          const hay = `${s.Site_ID} ${s.Guest_Name || ''} ${s.Vehicle_Rego || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(s => {
+        const overdue = isOverdueOrDueToday(s);
+        const isLong = s.Status === 'Occupied' && s.Stay_Type === 'Long-Term';
+        const isOcc = s.Status === 'Occupied';
+        let cls = 'site-card';
+        let label = 'Available';
+        if (overdue) { cls += ' overdue'; label = 'Due / Overdue'; }
+        else if (isLong) { cls += ' long-term'; label = 'Long-Term'; }
+        else if (isOcc) { cls += ' occupied'; label = 'Occupied'; }
+
+        return `
+          <div class="${cls}" data-site="${s.Site_ID}" data-status="${s.Status}" data-guest="${(s.Guest_Name || '').replace(/"/g, '&quot;')}">
+            <div class="site-top">
+              <span class="site-id">${s.Site_ID}</span>
+              <span class="pill">${label}</span>
+            </div>
+            <div class="site-cat">${s.Category}</div>
+            <div class="site-guest">${isOcc ? (s.Guest_Name || 'Occupied') : 'Ready for arrival'}</div>
+            <div class="site-meta">${isOcc ? `${s.Vehicle_Rego || 'No rego'} • Out ${s.Checkout_Date}` : 'Tap to query assistant'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function appendMsg(text, who) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = 'msg ' + who;
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    async function sendChat(overrideText) {
+      const input = document.getElementById('chatInput');
+      const text = (overrideText || input.value).trim();
+      const chatUrl = document.getElementById('chatApiUrl').value.trim() || getStored('n8n_chat_url');
+      if (!text) return;
+      if (!chatUrl) {
+        document.getElementById('configPanel').classList.remove('hidden');
+        appendMsg('Please paste your n8n Manager AI Agent Chat URL into the green bar above first.', 'bot');
+        return;
+      }
+
+      appendMsg(text, 'user');
+      if (!overrideText) input.value = '';
+
+      try {
+        const res = await fetch(chatUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'sendMessage', sessionId, chatInput: text })
+        });
+        const data = await res.json();
+        const reply = data.output || data.text || data.response || JSON.stringify(data);
+        appendMsg(reply, 'bot');
+        setTimeout(fetchLiveSites, 1200);
+      } catch (err) {
+        appendMsg('Chat error: ' + err.message + ' (check Allowed Origins CORS = * on Chat Trigger).', 'bot');
+      }
+    }
+
+    document.getElementById('toggleConfigBtn').addEventListener('click', () => {
+      document.getElementById('configPanel').classList.toggle('hidden');
+    });
+
+    document.getElementById('saveConfigBtn').addEventListener('click', () => {
+      const sUrl = document.getElementById('sitesApiUrl').value.trim();
+      const cUrl = document.getElementById('chatApiUrl').value.trim();
+      setStored('n8n_sites_url', sUrl);
+      setStored('n8n_chat_url', cUrl);
+      document.getElementById('configPanel').classList.add('hidden');
+      if (sUrl) fetchLiveSites();
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', fetchLiveSites);
+    document.getElementById('searchBox').addEventListener('input', renderSites);
+    document.getElementById('sendChatBtn').addEventListener('click', () => sendChat());
+    document.getElementById('chatInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendChat();
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSites();
+      });
+    });
+
+    document.querySelectorAll('.quick-prompts button').forEach(btn => {
+      btn.addEventListener('click', () => sendChat(btn.dataset.prompt));
+    });
+
+    document.getElementById('siteGrid').addEventListener('click', (e) => {
+      const card = e.target.closest('.site-card');
+      if (!card) return;
+      const siteId = card.dataset.site;
+      const status = card.dataset.status;
+      const guest = card.dataset.guest;
+      if (status === 'Occupied') {
+        sendChat(`Check details for ${siteId} (${guest}) — can we check them out?`);
+      } else {
+        sendChat(`Confirm if ${siteId} is available and ready for check-in.`);
+      }
+    });
+
+    const savedSitesUrl = getStored('n8n_sites_url');
+    const savedChatUrl = getStored('n8n_chat_url');
+    document.getElementById('sitesApiUrl').value = savedSitesUrl;
+    document.getElementById('chatApiUrl').value = savedChatUrl;
+    if (savedSitesUrl) {
+      document.getElementById('configPanel').classList.add('hidden');
+      fetchLiveSites();
+    }
+  </script>
+</body>
+</html>
