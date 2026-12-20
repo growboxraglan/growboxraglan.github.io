@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agency &amp; Loop - Quick Brief Section</title>
+  <style>
+    :root {
+      --page-bg: #f6f8f7;
+      --teal: #1b786a;
+      --teal-hover: #156256;
+      --teal-glow: #4fd1c5;
+      --card-glass: rgba(14, 19, 20, 0.76);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --pill-border: rgba(255, 255, 255, 0.32);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--page-bg);
+      padding: 36px 20px;
+      line-height: 1.5;
+    }
+
+    .qb-banner {
+      position: relative;
+      max-width: 1180px;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+      background-color: #141c1f;
+      background-image:
+        linear-gradient(90deg, rgba(10, 15, 18, 0.62) 0%, rgba(10, 15, 18, 0.34) 50%, rgba(10, 15, 18, 0.25) 100%),
+        url('images/raglan-bridge-bg.png');
+      background-size: cover;
+      background-position: center;
+      padding: 56px 52px;
+      display: grid;
+      grid-template-columns: 0.85fr 1.25fr;
+      gap: 48px;
+      align-items: center;
+      box-shadow: 0 20px 48px rgba(14, 22, 24, 0.18);
+    }
+
+    @media (max-width: 960px) {
+      .qb-banner {
+        grid-template-columns: 1fr;
+        padding: 36px 24px;
+        gap: 32px;
+      }
+    }
+
+    .qb-left { color: #ffffff; }
+    .qb-left h2 {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+    @media (max-width: 600px) {
+      .qb-left h2 { font-size: 30px; }
+    }
+    .qb-left p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 30px;
+      max-width: 410px;
+    }
+
+    .teal-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--teal);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 12px 10px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.18s ease;
+    }
+    .teal-pill-btn:hover:not(:disabled) {
+      background: var(--teal-hover);
+      transform: translateY(-1px);
+    }
+    .teal-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .arrow-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .qb-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 32px 34px;
+      color: #ffffff;
+    }
+    @media (max-width: 600px) {
+      .qb-card { padding: 24px 20px; }
+    }
+
+    .qb-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .qb-card-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .qb-picked-count {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .qb-picked-count.active {
+      color: var(--teal-glow);
+      font-weight: 700;
+    }
+
+    .qb-step { display: none; }
+    .qb-step.active { display: block; animation: fadeStep 0.28s ease; }
+    @keyframes fadeStep {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cat-group { margin-bottom: 18px; }
+    .cat-title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 9px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .pill-opt {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--pill-border);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .pill-opt:hover {
+      border-color: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .pill-opt.selected {
+      background: var(--teal);
+      border-color: var(--teal-glow);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .qb-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 22px 0 18px;
+    }
+
+    .qb-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .qb-footer-hint {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .preview-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(79, 209, 197, 0.35);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .preview-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-glow);
+      margin-bottom: 8px;
+    }
+    .preview-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .preview-items li {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.92);
+      padding-left: 12px;
+      border-left: 2px solid var(--teal-glow);
+      line-height: 1.45;
+    }
+    .preview-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .tool-tag {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .glass-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 13.5px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      outline: none;
+    }
+    .glass-input::placeholder { color: rgba(255, 255, 255, 0.52); }
+    .glass-input:focus { border-color: var(--teal-glow); }
+
+    .error-msg {
+      color: #fca5a5;
+      font-size: 12.5px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .back-link {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .back-link:hover { color: #ffffff; text-decoration: underline; }
+
+    .sent-box {
+      text-align: center;
+      padding: 28px 12px;
+    }
+    .sent-check {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(79, 209, 197, 0.2);
+      color: var(--teal-glow);
+      font-size: 20px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .sent-box h4 { font-size: 19px; margin-bottom: 6px; }
+    .sent-box p {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 390px;
+      margin: 0 auto 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="qb-banner" id="contact">
+    <div class="qb-left">
+      <h2>Pick what's slowing you down. Let's sort it out.</h2>
+      <p>
+        Tap one or two areas on the right to build a quick brief - no long forms or tech jargon. I'll send back a few practical ideas before we catch up for a coffee in Raglan or jump on a quick call.
+      </p>
+      <a href="mailto:softblueswitch@gmail.com" class="teal-pill-btn">
+        <span>Get in touch</span>
+        <span class="arrow-circle">&rarr;</span>
+      </a>
+    </div>
+
+    <div class="qb-card">
+      <div class="qb-card-header">
+        <h3>Quick Brief</h3>
+        <span class="qb-picked-count" id="pickCounter">0 picked</span>
+      </div>
+
+      <!-- STEP 1: Pill Selection -->
+      <div class="qb-step active" id="stepSelect">
+        <div class="cat-group">
+          <span class="cat-title">Customer &amp; Quote Admin</span>
+          <div class="pill-row">
+            <button type="button" class="pill-opt" data-key="quotes">Replying To Quote &amp; Booking Emails</button>
+            <button type="button" class="pill-opt" data-key="invoices">Chasing Invoices</button>
+            <button type="button" class="pill-opt" data-key="jobsheets">Building Job Sheets From Emails</button>
+          </div>
+        </div>
+
+        <div class="cat-group">
+          <span class="cat-title">Bookings, Rosters &amp; Turnovers</span>
+          <div class="pill-row">
+            <button type="button" class="pill-opt" data-key="checkins">Gate Check-Ins &amp; Access Codes</button>
+            <button type="button" class="pill-opt" data-key="rosters">Cleaner &amp; Staff Shift Rosters</button>
+            <button type="button" class="pill-opt" data-key="schedule">Schedule Updates</button>
+          </div>
+        </div>
+
+        <div class="cat-group" style="margin-bottom: 0;">
+          <span class="cat-title">Daily Checks &amp; Local Visibility</span>
+          <div class="pill-row">
+            <button type="button" class="pill-opt" data-key="alerts">Morning Overdue &amp; Task Alerts</button>
+            <button type="button" class="pill-opt" data-key="reviews">Asking For Google Reviews</button>
+            <button type="button" class="pill-opt" data-key="double">App Double-Handling</button>
+          </div>
+        </div>
+
+        <div class="qb-divider"></div>
+
+        <div class="qb-card-footer">
+          <span class="qb-footer-hint" id="footerHint">Pick as many as you like</span>
+          <button type="button" class="teal-pill-btn" id="createBriefBtn" disabled>
+            <span>Create Brief</span>
+            <span class="arrow-circle">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Instant Solution Preview + Send Details -->
+      <div class="qb-step" id="stepPreview">
+        <div class="preview-panel">
+          <div class="preview-kicker">&#9889; How we'd set this up for you</div>
+          <ul class="preview-items" id="previewList"></ul>
+          <div class="preview-tools" id="previewTools"></div>
+        </div>
+
+        <form id="briefForm">
+          <div class="form-row">
+            <input type="text" class="glass-input" id="senderName" placeholder="Your name (e.g., Sam Taylor)" required />
+            <input type="text" class="glass-input" id="senderContact" placeholder="Email or mobile number" required />
+          </div>
+          <input type="text" class="glass-input" id="senderNote" placeholder="Optional: anything else about your business?" />
+          <div class="error-msg" id="formError"></div>
+
+          <div class="qb-divider"></div>
+
+          <div class="qb-card-footer">
+            <button type="button" class="back-link" id="backToPills">&larr; Edit picks</button>
+            <button type="submit" class="teal-pill-btn" id="sendBriefBtn">
+              <span id="sendBtnLabel">Send Brief</span>
+              <span class="arrow-circle">&rarr;</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 3: Sent Confirmation -->
+      <div class="qb-step" id="stepSent">
+        <div class="sent-box">
+          <div class="sent-check">&#10003;</div>
+          <h4 id="sentTitle">Thanks - your brief is on its way!</h4>
+          <p>I've received your selections and setup preview. I'll be in touch shortly to arrange a relaxed coffee in Raglan or a quick call.</p>
+          <button type="button" class="back-link" id="startOverBtn">Start another brief</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // PASTE YOUR 36-CHARACTER WEB3FORMS ACCESS KEY BELOW:
+    const WEB3FORMS_KEY = '0a6ae198-7384-432f-9f71-4d3b94e18bd6';
+    const WEB3FORMS_ENDPOINT = 'https://web3forms.com' + '/submit';
+
+    const SOLUTION_LIBRARY = {
+      quotes: {
+        title: 'Quote & Booking Drafts',
+        desc: 'Incoming inquiries are checked against your own price list and saved as ready-to-review Gmail drafts-flagging unusual jobs for your sign-off.',
+        tools: ['Gmail', 'Google Docs Price List']
+      },
+      invoices: {
+        title: 'Invoice Follow-Ups',
+        desc: 'Unpaid invoices automatically trigger polite, pre-written follow-up drafts in your inbox so nothing slips through the cracks.',
+        tools: ['Gmail', 'Accounting / Sheets']
+      },
+      jobsheets: {
+        title: 'Job Sheets From Emails',
+        desc: 'Messy customer emails and photos are turned into clean, structured job cards with addresses and site details ready for your crew.',
+        tools: ['Gmail', 'Google Sheets / Calendar']
+      },
+      checkins: {
+        title: 'Gate Check-Ins & Access Codes',
+        desc: 'Guests scan a QR code and pay online-automatically assigning an open bay and releasing the current gate PIN only once payment clears.',
+        tools: ['QR Form', 'Stripe', 'Google Sheets']
+      },
+      rosters: {
+        title: 'Cleaner & Staff Shift Rosters',
+        desc: 'Confirmed bookings automatically generate weekly turnover checklists and send updated shift summaries straight to your team’s phones.',
+        tools: ['Calendar', 'Google Sheets', 'Phone / SMS']
+      },
+      schedule: {
+        title: 'Schedule & Weather Updates',
+        desc: 'Forecast or booking changes prepare batch reschedule or refund drafts for every affected guest-waiting for your one-click approval.',
+        tools: ['Live Forecast', 'Gmail Drafts', 'Phone Alert']
+      },
+      alerts: {
+        title: 'Morning Overdue & Task Alerts',
+        desc: 'A concise daily briefing lands on your phone before work starts, highlighting overdue checkouts, missing details, or today’s priorities.',
+        tools: ['Google Sheets', 'Phone / Slack']
+      },
+      reviews: {
+        title: 'Google Review Requests',
+        desc: 'Completed jobs or stays trigger a friendly, personal thank-you draft with your direct Google review link-building local word-of-mouth.',
+        tools: ['Gmail', 'Google Business']
+      },
+      double: {
+        title: 'Eliminating App Double-Handling',
+        desc: 'Details entered once in your inbox, form, or calendar sync automatically across your spreadsheets so you never type the same info twice.',
+        tools: ['Your Existing Tools']
+      }
+    };
+
+    const chosen = new Set();
+    const pillButtons = document.querySelectorAll('.pill-opt');
+    const pickCounter = document.getElementById('pickCounter');
+    const footerHint = document.getElementById('footerHint');
+    const createBriefBtn = document.getElementById('createBriefBtn');
+
+    const stepSelect = document.getElementById('stepSelect');
+    const stepPreview = document.getElementById('stepPreview');
+    const stepSent = document.getElementById('stepSent');
+
+    function updateUI() {
+      const n = chosen.size;
+      pickCounter.textContent = `${n} picked`;
+      pickCounter.classList.toggle('active', n > 0);
+      createBriefBtn.disabled = n === 0;
+      footerHint.textContent = n === 0
+        ? 'Pick as many as you like'
+        : `${n} selected - click Create Brief to preview`;
+    }
+
+    pillButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        if (chosen.has(key)) {
+          chosen.delete(key);
+          btn.classList.remove('selected');
+        } else {
+          chosen.add(key);
+          btn.classList.add('selected');
+        }
+        updateUI();
+      });
+    });
+
+    function goToStep(stepEl) {
+      [stepSelect, stepPreview, stepSent].forEach(s => s.classList.remove('active'));
+      stepEl.classList.add('active');
+    }
+
+    createBriefBtn.addEventListener('click', () => {
+      const listEl = document.getElementById('previewList');
+      const toolsEl = document.getElementById('previewTools');
+      listEl.innerHTML = '';
+
+      const toolsSet = new Set();
+      chosen.forEach(key => {
+        const entry = SOLUTION_LIBRARY[key];
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>${entry.title}:</strong> ${entry.desc}`;
+        listEl.appendChild(li);
+        entry.tools.forEach(t => toolsSet.add(t));
+      });
+
+      toolsEl.innerHTML = '<span>Connects:</span>' +
+        Array.from(toolsSet).map(t => `<span class="tool-tag">${t}</span>`).join('');
+
+      goToStep(stepPreview);
+    });
+
+    document.getElementById('backToPills').addEventListener('click', () => goToStep(stepSelect));
+
+    document.getElementById('briefForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const sendBtn = document.getElementById('sendBriefBtn');
+      const sendLabel = document.getElementById('sendBtnLabel');
+      const formError = document.getElementById('formError');
+      const name = document.getElementById('senderName').value.trim();
+      const contact = document.getElementById('senderContact').value.trim();
+      const note = document.getElementById('senderNote').value.trim();
+
+      formError.style.display = 'none';
+      sendBtn.disabled = true;
+      sendLabel.textContent = 'Sending...';
+
+      const payload = {
+        access_key: WEB3FORMS_KEY,
+        subject: `New Agency & Loop Quick Brief from ${name}`,
+        from_name: 'Agency & Loop Website',
+        name,
+        contact,
+        note: note || 'None provided',
+        selected_areas: Array.from(chosen).map(k => SOLUTION_LIBRARY[k].title).join(', '),
+        solution_preview: Array.from(chosen).map(k => `${SOLUTION_LIBRARY[k].title}: ${SOLUTION_LIBRARY[k].desc}`).join('\n\n')
+      };
+
+      try {
+        const res = await fetch(WEB3FORMS_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          document.getElementById('sentTitle').textContent = `Thanks ${name.split(' ')[0]} - your brief is on its way!`;
+          goToStep(stepSent);
+        } else {
+          formError.textContent = result.message || 'Could not send brief - double-check your Web3Forms Access Key.';
+          formError.style.display = 'block';
+        }
+      } catch (err) {
+        formError.textContent = 'Network error sending brief. Please try again.';
+        formError.style.display = 'block';
+      } finally {
+        sendBtn.disabled = false;
+        sendLabel.textContent = 'Send Brief';
+      }
+    });
+
+    document.getElementById('startOverBtn').addEventListener('click', () => {
+      chosen.clear();
+      pillButtons.forEach(b => b.classList.remove('selected'));
+      document.getElementById('briefForm').reset();
+      updateUI();
+      goToStep(stepSelect);
+    });
+  </script>
+</body>
+</html>

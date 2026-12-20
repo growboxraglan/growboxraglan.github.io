@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raglan Shuttles Email Triage Blueprint — Agency &amp; Loop</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #18221e;
+      --muted: #52635c;
+      --border: #d5dfd9;
+      --accent: #1f5c46;
+      --accent-soft: #eef5f1;
+      --lane1-bg: #f8faf9;
+      --lane2-bg: #f2f7f4;
+      --lane3-bg: #f6f8fa;
+      --lane3-accent: #2c4c63;
+      --flag-bg: #fff8eb;
+      --flag-border: #d9822b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #e9eeeb;
+      line-height: 1.4;
+      padding: 20px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 26px 32px;
+      border-radius: 8px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .meta-box {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .meta-box strong {
+      color: var(--ink);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 11.5px;
+    }
+
+    th {
+      text-align: left;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    th.col-module {
+      width: 19%;
+      background: #eef2f0;
+      color: var(--ink);
+    }
+
+    th.col-lane1 {
+      width: 27%;
+      background: var(--lane1-bg);
+      color: var(--ink);
+    }
+
+    th.col-lane2 {
+      width: 28%;
+      background: var(--lane2-bg);
+      color: var(--accent);
+    }
+
+    th.col-lane3 {
+      width: 26%;
+      background: var(--lane3-bg);
+      color: var(--lane3-accent);
+    }
+
+    th span {
+      display: block;
+      font-weight: 400;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    td {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    td.module-cell {
+      background: #fafcfb;
+    }
+
+    td.module-cell strong {
+      display: block;
+      font-size: 12px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    td.module-cell .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    td.lane1 { background: #ffffff; }
+    td.lane2 { background: #fbfdfc; }
+    td.lane3 { background: #fbfcfd; }
+
+    code.flag {
+      background: var(--flag-bg);
+      border: 1px solid var(--flag-border);
+      color: #8a4b08;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .outcomes-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .outcomes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--accent-soft);
+      border: 1px solid #cfe0d7;
+      border-left: 4px solid var(--accent);
+      border-radius: 5px;
+      padding: 9px 12px;
+    }
+
+    .card h3 {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .card p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .page {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <div class="brand-tag">Agency &amp; Loop &bull; Human-Centered Workflow Blueprint</div>
+        <h1>Raglan Shuttles — Draft-First Email Triage System</h1>
+        <div class="subtitle">Turning repetitive airport, tour, taxi, and ACC inquiries into ready-to-review Gmail drafts—with zero auto-sending.</div>
+      </div>
+      <div class="meta-box">
+        <strong>Prepared for:</strong> Raglan Shuttles Owners<br />
+        <strong>Tools Used:</strong> Gmail, Google Docs SOP &amp; Slack<br />
+        <strong>Safety Mode:</strong> 100% Human Sign-Off Before Sending
+      </div>
+    </header>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="col-module">Workflow Stage<span>Operational Step</span></th>
+          <th class="col-lane1">Lane 1: Human Touchpoint<span>Customers &amp; Raglan Shuttles Team</span></th>
+          <th class="col-lane2">Lane 2: Smart Triage &amp; Guardrails<span>Classification, SOP Lookup &amp; Speed Bumps</span></th>
+          <th class="col-lane3">Lane 3: Background Software<span>Gmail, Google Docs, Slack &amp; Logs</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="module-cell">
+            <strong>1. Inquiry Arrives</strong>
+            <span class="tag">Instant Capture</span>
+          </td>
+          <td class="lane1"><strong>Customer</strong> emails requesting an Auckland/Hamilton airport shuttle, private tour, local taxi, or ACC/medical ride.</td>
+          <td class="lane2">Reads full email and extracts first name (filtering out sign-off words), route, date (<code>dd-mm-yyyy</code>), passenger count, and gear/stops.</td>
+          <td class="lane3"><strong>Gmail Inbox</strong> triggers workflow automatically within 60 seconds of arrival.</td>
+        </tr>
+        <tr>
+          <td class="module-cell">
+            <strong>2. Rulebook Check</strong>
+            <span class="tag">Owner-Controlled</span>
+          </td>
+          <td class="lane1"><strong>Owners</strong> update fares, holiday rules, or luggage limits anytime in a plain-English Google Doc—no coding needed.</td>
+          <td class="lane2">Matches exact fixed fares from your SOP and inserts <code class="flag">[MANAGER TO CONFIRM]</code> tags for 3 pax, >3 surfboards, en-route stops, holidays, or tours.</td>
+          <td class="lane3">Fetches live <strong>Raglan Shuttles SOP (Google Doc)</strong> on every run so pricing is always current.</td>
+        </tr>
+        <tr>
+          <td class="module-cell">
+            <strong>3. Draft-First Review</strong>
+            <span class="tag">Zero Auto-Send</span>
+          </td>
+          <td class="lane1"><strong>Owner / Manager</strong> opens Gmail <strong>Drafts</strong>, fills in any bracketed confirmation tag, and clicks <strong>Send</strong>.</td>
+          <td class="lane2">Acknowledges details already given (never repeats questions), asks only for missing info (e.g., street address), and links to <strong>raglanshuttle.co.nz</strong>.</td>
+          <td class="lane3">Saves threaded reply into <strong>Gmail Drafts</strong> and sends a 3-line summary ping to <strong>Slack</strong>.</td>
+        </tr>
+        <tr>
+          <td class="module-cell">
+            <strong>4. One-Click Tuning</strong>
+            <span class="tag">Trial Feedback Loop</span>
+          </td>
+          <td class="lane1"><strong>Owner</strong> applies the red <strong>AI-Fix</strong> label in Gmail (plus an optional note) whenever a draft needs adjustment.</td>
+          <td class="lane2">Captures the full original email, AI draft, and owner note once per thread, then swaps the label to <strong>AI-Logged</strong> so nothing double-logs.</td>
+          <td class="lane3">Appends full record to <strong>Feedback Log (Google Sheet)</strong> and alerts Matt via <strong>Slack</strong> to refine the rulebook.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="outcomes-title">Why This Works for Raglan Shuttles</div>
+    <div class="outcomes">
+      <div class="card">
+        <h3>100% Human Control</h3>
+        <p>Nothing ever sends automatically. Every reply waits in your Gmail Drafts folder for a human pair of eyes before reaching a customer.</p>
+      </div>
+      <div class="card">
+        <h3>No Guessing on Edge Cases</h3>
+        <p>Unlisted 3-passenger fares, surfboard trailers, liquor store stops, NYE rates, and custom tours are automatically flagged for manager sign-off.</p>
+      </div>
+      <div class="card">
+        <h3>You Own the Rulebook</h3>
+        <p>Edit prices or seasonal policies in a normal Google Doc whenever you like—and flag any draft in 2 seconds using one Gmail label.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>Agency &amp; Loop &bull; Human-Centered Operations &amp; Workflow Design (Whāingaroa / Raglan, NZ)</span>
+      <span>Built for Raglan Shuttles &bull; Runs on Your Existing Accounts</span>
+    </footer>
+  </div>
+</body>
+</html>
