@@ -2359,30 +2359,81 @@ body.lightbox-open {
   }
 }
 
-/* Expand Top Navigation Pill Track & Restore Active Rounded Border */
-.nav-inner {
-  gap: 24px;
+/* Desktop-Only Navigation Pill Track Expansion */
+@media (min-width: 1040px) {
+  .nav-inner {
+    gap: 24px;
+  }
+
+  .primary-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-pill-list {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 6px;
+    max-width: none;
+    width: auto;
+  }
+
+  .nav-pill-list li {
+    flex-shrink: 0;
+  }
 }
 
-.primary-nav {
-  flex: 1;
-  display: flex;
-  justify-content: center;
+/* Clean Mobile Hamburger Collapse Below 1040px */
+@media (max-width: 1039px) {
+  .brand {
+    flex-shrink: 0;
+  }
+
+  .brand-logo {
+    width: 117px;
+    height: auto;
+    max-width: none;
+  }
+
+  .primary-nav {
+    display: none;
+  }
+
+  .primary-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    padding: 20px;
+    border-bottom: 1px solid #d7e1dc;
+    box-shadow: 0 12px 28px rgba(24, 34, 30, 0.1);
+    z-index: 100;
+  }
+
+  .nav-pill-list {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .nav-cta-desktop,
+  .nav-phone {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+    flex-shrink: 0;
+  }
 }
 
-.nav-pill-list {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 5px 6px;
-  max-width: none;
-  width: auto;
-}
-
-.nav-pill-list li {
-  flex-shrink: 0;
-}
-
+/* Pill Link Styling & Active Rounded Border */
 .nav-pill-list a {
   display: inline-flex;
   align-items: center;
@@ -2403,12 +2454,4 @@ body.lightbox-open {
   background-color: #ffffff;
   color: #18221e;
   box-shadow: 0 2px 6px rgba(24, 34, 30, 0.06);
-}
-
-@media (max-width: 860px) {
-  .nav-pill-list {
-    flex-direction: column;
-    width: 100%;
-    gap: 8px;
-  }
 }
