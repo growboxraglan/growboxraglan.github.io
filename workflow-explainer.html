@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Is a Workflow? — Agency &amp; Loop</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --ink: #18221e;
+      --muted: #55665f;
+      --border: #d7e1dc;
+      --teal: #1b786a;
+      --teal-soft: #eaf4ef;
+      --charcoal: #141c19;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 48px 20px;
+      line-height: 1.55;
+    }
+
+    .wf-section {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .wf-header {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+    .wf-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 4px 11px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .wf-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+    .wf-subcopy {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .wf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 14px 36px rgba(24, 34, 30, 0.06);
+    }
+
+    /* Generous vertical padding so the nodes sit well above the bottom bar */
+    .wf-viewport {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      background: #ffffff;
+      background-image: radial-gradient(#dfe7e3 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      padding-top: 28px;
+    }
+
+    .wf-pan-stage {
+      position: relative;
+      width: 1080px;
+      height: 175px;
+      flex-shrink: 0;
+      margin-left: 36px;
+      transform: translateX(0px);
+      transition: transform 1.1s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .wf-diagram-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+    }
+
+    @property --ring-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+    @keyframes traceSpin {
+      to { --ring-angle: 360deg; }
+    }
+
+    .node-ring {
+      position: absolute;
+      top: 1px;
+      width: 132px;
+      height: 132px;
+      border-radius: 26px;
+      pointer-events: none;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .node-ring[data-node="0"] { left: 17px; }
+    .node-ring[data-node="1"] { left: 320px; }
+    .node-ring[data-node="2"] { left: 624px; }
+    .node-ring[data-node="3"] { left: 928px; }
+
+    .node-ring.running::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 28px;
+      padding: 4px;
+      background: conic-gradient(
+        from var(--ring-angle),
+        transparent 0deg,
+        transparent 190deg,
+        #ff5a45 300deg,
+        #ff9c8e 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: traceSpin 0.85s linear infinite;
+    }
+
+    .node-ring.done {
+      box-shadow: 0 0 0 3px #16a34a;
+    }
+
+    .node-check {
+      position: absolute;
+      top: -9px;
+      right: -9px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .node-ring.done .node-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .wf-status-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(20, 28, 25, 0.9);
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      backdrop-filter: blur(6px);
+    }
+    .wf-replay-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .wf-replay-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .wf-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    @media (max-width: 860px) {
+      .wf-steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .wf-steps-grid { grid-template-columns: 1fr; }
+    }
+
+    .wf-step-pill {
+      background: #fafcfb;
+      border: 1px solid var(--border);
+      border-top: 3px solid transparent;
+      border-radius: 10px;
+      padding: 14px;
+      transition: all 0.25s ease;
+    }
+    .wf-step-pill.active {
+      background: var(--teal-soft);
+      border-color: #b7d7c8;
+      border-top-color: var(--teal);
+    }
+    .wf-step-num {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 3px;
+    }
+    .wf-step-pill h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .wf-step-pill p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="wf-section" id="what-is-a-workflow" aria-labelledby="wf-heading">
+    <header class="wf-header">
+      <span class="wf-eyebrow">In Plain English</span>
+      <h2 id="wf-heading" class="wf-title">What is a workflow, anyway?</h2>
+      <p class="wf-subcopy">
+        Think of a workflow like a digital relay race between the tools you already use. Instead of copying and pasting details between emails and spreadsheets every night, each step hands the baton to the next automatically—stopping for your sign-off before anything goes out.
+      </p>
+    </header>
+
+    <div class="wf-card">
+      <div class="wf-viewport" id="wfViewport">
+        <div class="wf-pan-stage" id="wfPanStage">
+          <img
+            src="images/workflow-explainer.svg"
+            alt="Four-step workflow diagram: Customer Email to Check Price List to Save Draft Reply Email to Ping Your Phone"
+            class="wf-diagram-img"
+          />
+          <div class="node-ring" data-node="0"><span class="node-check">&#10003;</span></div>
+          <div class="node-ring" data-node="1"><span class="node-check">&#10003;</span></div>
+          <div class="node-ring" data-node="2"><span class="node-check">&#10003;</span></div>
+          <div class="node-ring" data-node="3"><span class="node-check">&#10003;</span></div>
+        </div>
+
+        <div class="wf-status-bar">
+          <span id="wfStatusText">1. Customer email arrives — kicking off the workflow automatically...</span>
+          <button type="button" class="wf-replay-btn" id="wfReplayBtn">&#8635; Replay</button>
+        </div>
+      </div>
+
+      <div class="wf-steps-grid">
+        <div class="wf-step-pill active" data-step-card="0">
+          <div class="wf-step-num">1. Trigger</div>
+          <h3>Customer Email</h3>
+          <p>An incoming quote inquiry or booking message kicks off the relay automatically.</p>
+        </div>
+
+        <div class="wf-step-pill" data-step-card="1">
+          <div class="wf-step-num">2. Lookup</div>
+          <h3>Check Price List</h3>
+          <p>The workflow reads your own Google Doc or spreadsheet rules—never guessing prices.</p>
+        </div>
+
+        <div class="wf-step-pill" data-step-card="2">
+          <div class="wf-step-num">3. Draft</div>
+          <h3>Save Draft Reply</h3>
+          <p>A warm, accurate reply is saved straight into your Drafts folder for human review.</p>
+        </div>
+
+        <div class="wf-step-pill" data-step-card="3">
+          <div class="wf-step-num">4. Hand-Off</div>
+          <h3>Ping Your Phone</h3>
+          <p>You get a quick heads-up on your phone so you can review and hit Send in seconds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const viewport = document.getElementById('wfViewport');
+      const stage = document.getElementById('wfPanStage');
+      const rings = document.querySelectorAll('.node-ring');
+      const cards = document.querySelectorAll('.wf-step-pill');
+      const statusText = document.getElementById('wfStatusText');
+      const replayBtn = document.getElementById('wfReplayBtn');
+
+      const STEP_LABELS = [
+        '1. Customer email arrives — kicking off the workflow automatically...',
+        '2. Checking your Google Doc price list & rules...',
+        '3. Saving a ready-to-review reply in your Gmail Drafts...',
+        '4. Pinging your phone so you stay 100% in control ✓'
+      ];
+
+      let timers = [];
+
+      function getPanOffset(stepIndex) {
+        const vw = viewport.clientWidth;
+        const sw = stage.scrollWidth + 72;
+        const maxPan = Math.max(0, sw - vw);
+        return -Math.round((maxPan / 3) * stepIndex);
+      }
+
+      function playExplainer() {
+        timers.forEach(t => clearTimeout(t));
+        timers = [];
+
+        rings.forEach(r => r.classList.remove('running', 'done'));
+        cards.forEach(c => c.classList.remove('active'));
+        stage.style.transform = 'translateX(0px)';
+
+        for (let i = 0; i < 4; i++) {
+          timers.push(setTimeout(() => {
+            stage.style.transform = `translateX(${getPanOffset(i)}px)`;
+            cards.forEach((c, idx) => c.classList.toggle('active', idx === i));
+            statusText.textContent = STEP_LABELS[i];
+
+            if (i > 0) {
+              rings[i - 1].classList.remove('running');
+              rings[i - 1].classList.add('done');
+            }
+            rings[i].classList.add('running');
+          }, i * 1700));
+        }
+
+        timers.push(setTimeout(() => {
+          rings[3].classList.remove('running');
+          rings[3].classList.add('done');
+        }, 4 * 1700));
+
+        timers.push(setTimeout(playExplainer, 4 * 1700 + 2600));
+      }
+
+      replayBtn.addEventListener('click', playExplainer);
+      playExplainer();
+    })();
+  </script>
+</body>
+</html>
