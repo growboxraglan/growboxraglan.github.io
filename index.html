@@ -29,9 +29,10 @@
 
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
         <ul class="nav-pill-list">
-          <li><a href="#case-studies" class="nav-link">Case Studies</a></li>
-          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
-          <li><a href="#philosophy" class="nav-link">Philosophy</a></li>
+          <li><a href="#what-is-a-workflow">Workflows 101</a></li>
+          <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="#philosophy">Philosophy</a></li>
+
         </ul>
         <a href="tel:+64220455801" class="nav-phone-mobile">0220 455 801</a>
         <a href="mailto:softblueswitch@gmail.com" class="btn btn-primary nav-cta-mobile">Start a Conversation</a>
@@ -88,6 +89,67 @@
             >
           </div>
         </figure>
+      </div>
+    </section>
+
+    <!-- Explainer Section: What Is a Workflow? -->
+    <section class="section wf-section" id="what-is-a-workflow" aria-labelledby="wf-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">In Plain English</p>
+          <h2 id="wf-heading" class="section-title">What is a workflow, anyway?</h2>
+          <p class="section-description">
+            Think of a workflow like a digital relay race between the tools you already use. Instead of copying and pasting details between emails and spreadsheets every night, each step hands the baton to the next automatically - stopping for your sign-off before anything goes out.
+          </p>
+        </header>
+
+        <div class="wf-card">
+          <div class="wf-viewport" id="wfViewport">
+            <div class="wf-pan-stage" id="wfPanStage">
+              <img
+                src="images/workflow-explainer.svg"
+                alt="Four-step workflow diagram: Customer Email to Check Price List to Save Draft Reply Email to Ping Your Phone"
+                class="wf-diagram-img"
+                loading="lazy"
+              />
+              <div class="node-ring" data-node="0"><span class="node-check" aria-hidden="true">&#10003;</span></div>
+              <div class="node-ring" data-node="1"><span class="node-check" aria-hidden="true">&#10003;</span></div>
+              <div class="node-ring" data-node="2"><span class="node-check" aria-hidden="true">&#10003;</span></div>
+              <div class="node-ring" data-node="3"><span class="node-check" aria-hidden="true">&#10003;</span></div>
+            </div>
+
+            <div class="wf-status-bar">
+              <span id="wfStatusText">1. Customer email arrives — kicking off the workflow automatically...</span>
+              <button type="button" class="wf-replay-btn" id="wfReplayBtn">&#8635; Replay</button>
+            </div>
+          </div>
+
+          <div class="wf-steps-grid">
+            <div class="wf-step-pill active" data-step-card="0">
+              <div class="wf-step-num">1. Trigger</div>
+              <h3>Customer Email</h3>
+              <p>An incoming quote inquiry or booking message kicks off the relay automatically.</p>
+            </div>
+
+            <div class="wf-step-pill" data-step-card="1">
+              <div class="wf-step-num">2. Lookup</div>
+              <h3>Check Price List</h3>
+              <p>The workflow reads your own Google Doc or spreadsheet rules—never guessing prices.</p>
+            </div>
+
+            <div class="wf-step-pill" data-step-card="2">
+              <div class="wf-step-num">3. Draft</div>
+              <h3>Save Draft Reply</h3>
+              <p>A warm, accurate reply is saved straight into your Drafts folder for human review.</p>
+            </div>
+
+            <div class="wf-step-pill" data-step-card="3">
+              <div class="wf-step-num">4. Hand-Off</div>
+              <h3>Ping Your Phone</h3>
+              <p>You get a quick heads-up on your phone so you can review and hit Send in seconds.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1031,6 +1093,83 @@
     })();
   </script>
 
+  <script>
+    (function () {
+      /* What Is a Workflow? Interactive Panning Explainer */
+      const viewport = document.getElementById('wfViewport');
+      const stage = document.getElementById('wfPanStage');
+      const rings = document.querySelectorAll('.node-ring');
+      const cards = document.querySelectorAll('.wf-step-pill');
+      const statusText = document.getElementById('wfStatusText');
+      const replayBtn = document.getElementById('wfReplayBtn');
+
+      if (!viewport || !stage || !rings.length) return;
+
+      const STEP_LABELS = [
+        '1. Customer email arrives — kicking off the workflow automatically...',
+        '2. Checking your Google Doc price list & rules...',
+        '3. Saving a ready-to-review reply in your Gmail Drafts...',
+        '4. Pinging your phone so you stay 100% in control ✓'
+      ];
+
+      let timers = [];
+
+      function getPanOffset(stepIndex) {
+        const vw = viewport.clientWidth;
+        const sw = stage.scrollWidth + 72;
+        const maxPan = Math.max(0, sw - vw);
+        return -Math.round((maxPan / 3) * stepIndex);
+      }
+
+      function playExplainer() {
+        timers.forEach(function (t) { clearTimeout(t); });
+        timers = [];
+
+        rings.forEach(function (r) { r.classList.remove('running', 'done'); });
+        cards.forEach(function (c) { c.classList.remove('active'); });
+        stage.style.transform = 'translateX(0px)';
+
+        for (let i = 0; i < 4; i++) {
+          timers.push(setTimeout(function () {
+            stage.style.transform = `translateX(${getPanOffset(i)}px)`;
+            cards.forEach(function (c, idx) { c.classList.toggle('active', idx === i); });
+            if (statusText) statusText.textContent = STEP_LABELS[i];
+
+            if (i > 0) {
+              rings[i - 1].classList.remove('running');
+              rings[i - 1].classList.add('done');
+            }
+            rings[i].classList.add('running');
+          }, i * 1700));
+        }
+
+        timers.push(setTimeout(function () {
+          rings[3].classList.remove('running');
+          rings[3].classList.add('done');
+        }, 4 * 1700));
+
+        timers.push(setTimeout(playExplainer, 4 * 1700 + 2600));
+      }
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', playExplainer);
+      }
+      playExplainer();
+    })();
+
+          /* Active Rounded Pill Border on Nav Click */
+      const navLinks = document.querySelectorAll('.nav-pill-list a');
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.forEach(function (item) {
+            item.classList.remove('is-active');
+          });
+          link.classList.add('is-active');
+        });
+      });
+exports
+  </script>
+    
 
 
 </body>
