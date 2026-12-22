@@ -189,7 +189,7 @@ ul {
 }
 
 .brand-logo {
-  height: 19px;
+  height: 46px;
   width: auto;
 }
 
@@ -1373,7 +1373,7 @@ ul {
 }
 
 .footer-logo {
-  height: 18px;
+  height: 42px;
   width: auto;
 }
 
@@ -1825,7 +1825,7 @@ body.lightbox-open {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 4px;
+    gap: 7px;
     padding: 0;
     background: none;
     border: 0;
@@ -2374,8 +2374,8 @@ body.lightbox-open {
   .nav-pill-list {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 5px 6px;
+    gap: 28px;
+    padding: 5px 16px;
     max-width: none;
     width: auto;
   }
@@ -2392,11 +2392,15 @@ body.lightbox-open {
   }
 
   .brand-logo {
-    width: 117px;
+    width: 22px;
     height: auto;
     max-width: none;
   }
-
+@media (max-width: 1039px) {
+  .brand-logo {
+    height: 31px;
+    width: auto;
+  }
   .primary-nav {
     display: none;
   }
