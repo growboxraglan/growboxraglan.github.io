@@ -1762,7 +1762,7 @@ body.lightbox-open {
   }
 
   .brand-logo {
-    height: 17px;
+    height: 20px;
   }
 
   .nav-phone,
@@ -2392,13 +2392,13 @@ body.lightbox-open {
   }
 
   .brand-logo {
-    width: 22px;
+    width: 21px;
     height: auto;
     max-width: none;
   }
 @media (max-width: 1039px) {
   .brand-logo {
-    height: 31px;
+    height: 57px;
     width: auto;
   }
   .primary-nav {
