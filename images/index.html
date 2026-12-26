@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agency &amp; Loop - Human-Centered Workflow Design &amp; Automation | Raglan, NZ</title>
+  <meta name="description" content="Agency &amp; Loop designs calm, human-in-the-loop operations workflows and practical automations for businesses in Raglan / Whāingaroa and across Aotearoa New Zealand.">
+  <meta property="og:title" content="Agency &amp; Loop - AI Automations for Local Raglan Businesses">
+  <meta property="og:description" content="Calm, human-in-the-loop operations workflows that take repetitive inbox and admin noise off your plate-without losing human judgment.">
+  <meta property="og:url" content="https://agencyandloop.co.nz">
+  <meta property="og:type" content="website">
+
+  <!-- Typography: Plus Jakarta Sans (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+<link rel="icon" type="image/png" href="images/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+<link rel="shortcut icon" href="images/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+  <!-- Google Analytics 4 + Early A/B Variant Assignment -->
+  <script async src="https://googletagmanager.com"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var urlV = (params.get('v') || '').toUpperCase();
+      var storedV = localStorage.getItem('al_ab_variant');
+      var variant = (urlV === 'A' || urlV === 'B') ? urlV
+                  : (storedV === 'A' || storedV === 'B') ? storedV
+                  : (Math.random() < 0.5 ? 'A' : 'B');
+      localStorage.setItem('al_ab_variant', variant);
+      window.AL_VARIANT = variant;
+      document.documentElement.setAttribute('data-variant', variant);
+    })();
+
+    gtag('config', 'G-BMJXTTQ2NT', {
+      custom_map: { 'dimension1': 'ab_variant' },
+      ab_variant: window.AL_VARIANT
+    });
+  </script>
+
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+ 
+  <!-- Top Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Agency &amp; Loop home">
+        <img src="images/logo.svg" alt="Agency &amp; Loop"  class="brand-logo">
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-pill-list">
+          <li><a href="#what-is-a-workflow">Workflows 101</a></li>
+          <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="#philosophy">Philosophy</a></li>
+
+        </ul>
+        <a href="tel:+64220455801" class="nav-phone-mobile">0220 455 801</a>
+        <a href="mailto:softblueswitch@gmail.com" class="btn btn-primary nav-cta-mobile">Start a Conversation</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+64220455801" class="nav-phone">0220 455 801</a>
+        <a href="mailto:softblueswitch@gmail.com" class="btn btn-primary nav-cta-desktop">Start a Conversation</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid" >
+        <div class="hero-content">
+          <p class="hero-eyebrow">
+            Local Agentic Workflow Design • Raglan, NZ 
+          </p>
+          <h1 id="hero-heading" class="hero-title">
+            Straight-up AI Workflows for local Raglan businesss
+          </h1>
+          <p class="hero-description" id="hero-subcopy">
+            I'm Matt - a Raglan designer building sensible, reliable AI workflows for local operators. No flashy tech talk or locking you into new apps - just less paperwork at the end of the day.
+          </p>
+
+          <div class="hero-mobile-cta">
+            <a href="#contact" class="btn btn-primary">Start a Conversation</a>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <div class="hero-portrait">
+            <img
+              src="images/profilee.png"
+              alt="Founder of Agency &amp; Loop smiling warmly outdoors in Raglan"
+              width="900"
+              height="1200"
+              class="hero-portrait-img"
+              id="hero-image"
+              loading="eager"
+              decoding="async"
+            >
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Explainer Section: What Is a Workflow? -->
+    <section class="section wf-section" id="what-is-a-workflow" aria-labelledby="wf-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">In Plain English</p>
+          <h2 id="wf-heading" class="section-title">What is an AI workflow, anyway?</h2>
+          <p class="section-description">
+            Think of an AI agentic workflow like a digital relay race between the tools you already use. Instead of copying and pasting details between emails and spreadsheets every night, each step hands the baton to the next automatically - stopping for your sign-off before anything goes out.
+          </p>
+        </header>
+
+        <div class="wf-card">
+          <div class="wf-viewport" id="wfViewport">
+            <div class="wf-pan-stage" id="wfPanStage">
+              <img
+                src="images/workflow-explainer.svg"
+                alt="Four-step workflow diagram: Customer Email to Check Price List to Save Draft Reply Email to Ping Your Phone"
+                class="wf-diagram-img"
+                loading="lazy"
+              />
+              <div class="node-ring" data-node="0"><span class="node-check" aria-hidden="true">&#10003;</span></div>
+              <div class="node-ring" data-node="1"><span class="node-check" aria-hidden="true">&#10003;</span></div>
+              <div class="node-ring" data-node="2"><span class="node-check" aria-hidden="true">&#10003;</span></div>
+              <div class="node-ring" data-node="3"><span class="node-check" aria-hidden="true">&#10003;</span></div>
+            </div>
+
+            <div class="wf-status-bar">
+              <span id="wfStatusText">1. Customer email arrives — kicking off the workflow automatically...</span>
+              <button type="button" class="wf-replay-btn" id="wfReplayBtn">&#8635; Replay</button>
+            </div>
+          </div>
+
+          <div class="wf-steps-grid">
+            <div class="wf-step-pill active" data-step-card="0">
+              <div class="wf-step-num">1. Trigger</div>
+              <h3>Customer Email</h3>
+              <p>An incoming quote inquiry or booking message kicks off the relay automatically.</p>
+            </div>
+
+            <div class="wf-step-pill" data-step-card="1">
+              <div class="wf-step-num">2. Lookup</div>
+              <h3>Check Price List</h3>
+              <p>The workflow reads your own Google Doc or spreadsheet rules—never guessing prices.</p>
+            </div>
+
+            <div class="wf-step-pill" data-step-card="2">
+              <div class="wf-step-num">3. Draft</div>
+              <h3>Save Draft Reply</h3>
+              <p>A warm, accurate reply is saved straight into your Drafts folder for human review.</p>
+            </div>
+
+            <div class="wf-step-pill" data-step-card="3">
+              <div class="wf-step-num">4. Hand-Off</div>
+              <h3>Ping Your Phone</h3>
+              <p>You get a quick heads-up on your phone so you can review and hit Send in seconds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Case Studies -->
+    <section class="section case-studies" id="case-studies" aria-labelledby="case-studies-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">Real Local Workflows</p>
+          <h2 id="case-studies-heading" class="section-title">See how it works in practice</h2>
+          <p class="section-description">
+            Click any project below for a quick 16-second walkthrough of how local operators save hours each week-while keeping full human sign-off on every message and booking.
+          </p>
+        </header>
+
+        <div class="case-grid">
+          <!-- Tile 1: Transport & Shuttles -->
+          <article class="case-card">
+            <a
+              href="shuttle-case-study.html"
+              class="case-card-link"
+              data-lightbox-trigger
+              data-study-title="Draft-First Email Quote Assistant"
+              data-study-tag="Transport &amp; Shuttles"
+              data-sandbox-src="shuttle-sandbox-modal.html"
+              aria-label="Watch walkthrough: Draft-First Email Quote Assistant (Transport and Shuttles)"
+
+            >
+              <div class="case-media">
+                <img
+                  src="images/tile-shuttle.png"
+                  alt="Draft email quote saved in Gmail Drafts with manager-to-confirm flags for surfboard trailer capacity and evening rates"
+                  width="736"
+                  height="880"
+                  class="case-media-img"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="case-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" focusable="false">
+                    <path d="M8 5.5v13l11-6.5L8 5.5z" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="case-body">
+                <span class="case-tag">Transport &amp; Shuttles</span>
+                <h3 class="case-title">Draft-First Email Quote Assistant</h3>
+                <p class="case-description">
+                  Checks your price list, flags special stops, and waits for your sign-off.
+                </p>
+                <span class="case-cta">
+                  <svg class="case-cta-icon" viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M4 2.5v11l9.5-5.5L4 2.5z" />
+                  </svg>
+                  Watch Walkthrough
+                </span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Tile 2: Holiday Parks & Stays -->
+          <article class="case-card">
+            <a
+              href="campground-case-study.html"
+              class="case-card-link"
+              data-lightbox-trigger
+              data-study-title="Gate QR Check-In &amp; Overstay Tracker"
+              data-study-tag="Holiday Parks &amp; Stays"
+              data-sandbox-src="campground-sandbox-modal.html"
+              aria-label="Watch walkthrough: Gate QR Check-In and Overstay Tracker (Holiday Parks and Stays)"
+              
+
+            >
+              <div class="case-media">
+                <img
+                  src="images/tile-campground.png"
+                  alt="Gate QR check-in mobile form showing Stripe payment verified and site and gate PIN released"
+                  width="736"
+                  height="884"
+                  class="case-media-img"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="case-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" focusable="false">
+                    <path d="M8 5.5v13l11-6.5L8 5.5z" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="case-body">
+                <span class="case-tag">Holiday Parks &amp; Stays</span>
+                <h3 class="case-title">Gate QR Check-In &amp; Overstay Tracker</h3>
+                <p class="case-description">
+                  Assigns open bays automatically and sends a 10:15 AM departure briefing.
+                </p>
+                <span class="case-cta">
+                  <svg class="case-cta-icon" viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M4 2.5v11l9.5-5.5L4 2.5z" />
+                  </svg>
+                  Watch Walkthrough
+                </span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Tile 3: Tours & Charters -->
+          <article class="case-card">
+            <a
+              href="charter-case-study.html"
+              class="case-card-link"
+              data-lightbox-trigger
+              data-study-title="Tide, Swell &amp; Guest Update Coordinator"
+              data-study-tag="Tours &amp; Charters"
+              data-sandbox-src="charter-sandbox-modal.html"
+              aria-label="Watch walkthrough: Tide, Swell and Guest Update Coordinator (Tours and Charters)"
+
+            >
+              <div class="case-media">
+                <img
+                  src="images/tile-charter.png"
+                  alt="5:00 PM marine briefing warning of 1.6m swell conditions on the Raglan bar with review needed flag"
+                  width="736"
+                  height="884"
+                  class="case-media-img"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="case-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" focusable="false">
+                    <path d="M8 5.5v13l11-6.5L8 5.5z" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="case-body">
+                <span class="case-tag">Tours &amp; Charters</span>
+                <h3 class="case-title">Tide, Swell &amp; Guest Update Coordinator</h3>
+                <p class="case-description">
+                  Flags rough bar conditions early so you can reschedule or refund from your phone.
+                </p>
+                <span class="case-cta">
+                  <svg class="case-cta-icon" viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M4 2.5v11l9.5-5.5L4 2.5z" />
+                  </svg>
+                  Watch Walkthrough
+                </span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: What We Take Off Your Plate -->
+    <section class="section services" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">Practical Everyday Help</p>
+          <h2 id="services-heading" class="section-title">Less evening admin. More time on the job.</h2>
+          <p class="section-description">
+            Whether you run a trade crew, a holiday park, or a local tour boat, we connect the tools you already use so repetitive admin runs quietly in the background.
+          </p>
+        </header>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="m3.5 7 8.5 6 8.5-6" />
+              </svg>
+            </div>
+            <h3 class="service-title">Quotes &amp; Inbox Admin</h3>
+            <p class="service-description">
+              Stop spending your evenings typing out the same pricing replies. Incoming inquiries are checked against your own price list and turned into warm, ready-to-review Gmail drafts-flagging anything unusual for your sign-off.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="3.5" y="4.5" width="17" height="16" rx="2.5" />
+                <path d="M8 2.8v3.4M16 2.8v3.4M3.5 9.5h17" />
+                <path d="m9 15 2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="service-title">Bookings, Rosters &amp; Check-Ins</h3>
+            <p class="service-description">
+              Replace paper clipboards and double-handling. Online payments, QR gate check-ins, and new job requests update your existing calendar or spreadsheet automatically the moment they are confirmed.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M12 3a6 6 0 0 0-6 6v4.2L4.2 16a1 1 0 0 0 .8 1.5h14a1 1 0 0 0 .8-1.5L18 13.2V9a6 6 0 0 0-6-6Z" />
+                <path d="M9.8 19.5a2.4 2.4 0 0 0 4.4 0" />
+              </svg>
+            </div>
+            <h3 class="service-title">Morning Briefings &amp; Alerts</h3>
+            <p class="service-description">
+              Start every morning knowing exactly what needs your attention. Get a simple summary sent straight to your phone flagging overdue checkouts, rough weather windows, or jobs missing details.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: How It Works -->
+    <section class="section process" id="how-it-works" aria-labelledby="process-heading">
+      <div class="container process-grid">
+        <header class="process-header">
+          <p class="section-eyebrow process-eyebrow">Simple Process</p>
+          <h2 id="process-heading" class="section-title process-title">Built around how you already work</h2>
+          <p class="section-description process-description">
+            No complicated software migrations or months of waiting. We go from a quick chat to a working prototype in days.
+          </p>
+        </header>
+
+        <ol class="process-steps">
+          <li class="process-step">
+            <span class="step-badge" aria-hidden="true">01</span>
+            <div class="step-content">
+              <h3 class="step-title">Walk Through Your Day</h3>
+              <p class="step-description">
+                We sit down for 30 minutes-over a coffee in Raglan or on a quick call-to spot the repetitive admin eating up your week.
+              </p>
+            </div>
+          </li>
+
+          <li class="process-step">
+            <span class="step-badge" aria-hidden="true">02</span>
+            <div class="step-content">
+              <h3 class="step-title">Build &amp; Test Safely</h3>
+              <p class="step-description">
+                I wire up the workflow behind your existing tools and give you a private test sandbox so you can try it out before a single real customer sees it.
+              </p>
+            </div>
+          </li>
+
+          <li class="process-step">
+            <span class="step-badge" aria-hidden="true">03</span>
+            <div class="step-content">
+              <h3 class="step-title">Hand Over the Keys</h3>
+              <p class="step-description">
+                You control your own rulebook in a simple Google Doc or Sheet. Edit prices or policies anytime-with no lock-in contracts.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Section 5: Built Around People, Not Hype -->
+    <section class="section philosophy" id="philosophy" aria-labelledby="philosophy-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">The Agency &amp; Loop Approach</p>
+          <h2 id="philosophy-heading" class="section-title">Automation that keeps you in the driver&rsquo;s seat</h2>
+          <p class="section-description">
+            Most businesses don&rsquo;t want a flashy chatbot making promises to their customers. You want reliable systems that handle the busywork while leaving judgment calls to real people.
+          </p>
+        </header>
+
+        <div class="phil-grid">
+          <article class="phil-card">
+            <div class="phil-media">
+              <img
+                src="images/phil-human.png"
+                alt="Local tradesperson reviewing and approving a job message on their phone with a coffee beside them"
+                width="368"
+                height="245"
+                class="phil-media-img"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="phil-body">
+              <h3 class="phil-title">Human Sign-Off Where It Matters</h3>
+              <p class="phil-description">
+                Nothing sends, cancels, or issues access without a clear checkpoint. Drafts wait in your inbox until you click Send.
+              </p>
+            </div>
+          </article>
+
+          <article class="phil-card">
+            <div class="phil-media phil-media-tint">
+              <img
+                src="images/phil-apps.png"
+                alt="Everyday business tools including WhatsApp, Outlook, Xero, Gmail, Messages, and Excel"
+                width="368"
+                height="245"
+                class="phil-media-img"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="phil-body">
+              <h3 class="phil-title">No New Apps to Learn</h3>
+              <p class="phil-description">
+                Everything runs quietly behind the tools you and your team already know-Gmail, Google Docs, Spreadsheets, and mobile messages.
+              </p>
+            </div>
+          </article>
+
+          <article class="phil-card">
+            <div class="phil-media">
+              <img
+                src="images/phil-raglan.png"
+                alt="Sunset over the calm waters and wooden wharf of Raglan Harbour / Whāingaroa"
+                width="368"
+                height="245"
+                class="phil-media-img"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="phil-body">
+              <h3 class="phil-title">Local Whāingaroa Support</h3>
+              <p class="phil-description">
+                Based right here in Raglan, building practical, straightforward tools for local businesses.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Quick Brief & Contact -->
+    <section class="qb-section" id="contact" aria-labelledby="qb-heading">
+      <div class="qb-wrap">
+        <div class="qb-banner">
+          <div class="qb-left">
+            <h2 id="qb-heading" class="qb-heading">Pick what&rsquo;s slowing you down. Let&rsquo;s sort it out.</h2>
+            <p class="qb-copy">
+              Tap one or two areas on the right to build a quick brief &ndash; no long forms or tech jargon. I&rsquo;ll send back a few practical ideas before we catch up for a coffee in Raglan or jump on a quick call.
+            </p>
+            <a href="mailto:softblueswitch@gmail.com" class="qb-pill-btn">
+              <span>Get in touch</span>
+              <span class="qb-arrow-circle" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <div class="qb-card">
+            <div class="qb-card-header">
+              <h3 class="qb-card-title">Quick Brief</h3>
+              <span class="qb-picked-count" id="pickCounter" aria-live="polite">0 picked</span>
+            </div>
+
+            <!-- STEP 1: Pill Selection -->
+            <div class="qb-step active" id="stepSelect">
+              <div class="qb-cat-group">
+                <span class="qb-cat-title">Customer &amp; Quote Admin</span>
+                <div class="qb-pill-row">
+                  <button type="button" class="qb-pill-opt" data-key="quotes" aria-pressed="false">Replying To Quote &amp; Booking Emails</button>
+                  <button type="button" class="qb-pill-opt" data-key="invoices" aria-pressed="false">Chasing Invoices</button>
+                  <button type="button" class="qb-pill-opt" data-key="jobsheets" aria-pressed="false">Building Job Sheets From Emails</button>
+                </div>
+              </div>
+
+              <div class="qb-cat-group">
+                <span class="qb-cat-title">Bookings, Rosters &amp; Turnovers</span>
+                <div class="qb-pill-row">
+                  <button type="button" class="qb-pill-opt" data-key="checkins" aria-pressed="false">Gate Check-Ins &amp; Access Codes</button>
+                  <button type="button" class="qb-pill-opt" data-key="rosters" aria-pressed="false">Cleaner &amp; Staff Shift Rosters</button>
+                  <button type="button" class="qb-pill-opt" data-key="schedule" aria-pressed="false">Schedule Updates</button>
+                </div>
+              </div>
+
+              <div class="qb-cat-group qb-cat-group-last">
+                <span class="qb-cat-title">Daily Checks &amp; Local Visibility</span>
+                <div class="qb-pill-row">
+                  <button type="button" class="qb-pill-opt" data-key="alerts" aria-pressed="false">Morning Overdue &amp; Task Alerts</button>
+                  <button type="button" class="qb-pill-opt" data-key="reviews" aria-pressed="false">Asking For Google Reviews</button>
+                  <button type="button" class="qb-pill-opt" data-key="double" aria-pressed="false">App Double-Handling</button>
+                </div>
+              </div>
+
+              <div class="qb-divider"></div>
+
+              <div class="qb-card-footer">
+                <span class="qb-footer-hint" id="footerHint">Pick as many as you like</span>
+                <button type="button" class="qb-pill-btn" id="createBriefBtn" disabled>
+                  <span>Create Brief</span>
+                  <span class="qb-arrow-circle" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: Instant Solution Preview + Send Details -->
+            <div class="qb-step" id="stepPreview">
+              <div class="qb-preview-panel">
+                <div class="qb-preview-kicker">&#9889; How we&rsquo;d set this up for you</div>
+                <ul class="qb-preview-items" id="previewList"></ul>
+                <div class="qb-preview-tools" id="previewTools"></div>
+              </div>
+
+              <form id="briefForm" novalidate>
+                <div class="qb-form-row">
+                  <input type="text" class="qb-glass-input" id="senderName" placeholder="Your name (e.g., Sam Taylor)" aria-label="Your name" required>
+                  <input type="text" class="qb-glass-input" id="senderContact" placeholder="Email or mobile number" aria-label="Email or mobile number" required>
+                </div>
+                <input type="text" class="qb-glass-input" id="senderNote" placeholder="Optional: anything else about your business?" aria-label="Optional note about your business">
+                <div class="qb-error-msg" id="formError" role="alert"></div>
+
+                <div class="qb-divider"></div>
+
+                <div class="qb-card-footer">
+                  <button type="button" class="qb-back-link" id="backToPills">&larr; Edit picks</button>
+                  <button type="submit" class="qb-pill-btn" id="sendBriefBtn">
+                    <span id="sendBtnLabel">Send Brief</span>
+                    <span class="qb-arrow-circle" aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- STEP 3: Sent Confirmation -->
+            <div class="qb-step" id="stepSent">
+              <div class="qb-sent-box">
+                <div class="qb-sent-check" aria-hidden="true">&#10003;</div>
+                <h4 id="sentTitle" class="qb-sent-title">Thanks - your brief is on its way!</h4>
+                <p class="qb-sent-copy">
+                  I&rsquo;ve received your selections and setup preview. I&rsquo;ll be in touch shortly to arrange a relaxed coffee in Raglan or a quick call.
+                </p>
+                <button type="button" class="qb-back-link" id="startOverBtn">Start another brief</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+   <!-- Site Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo-link" aria-label="Agency &amp; Loop Home">
+          <img src="images/logo.svg" alt="Agency &amp; Loop"  class="footer-logo" />
+        </a>
+        <p class="footer-tagline">
+          Practical workflow design &amp; human-centered automation for local businesses in Whāingaroa / Raglan, New Zealand.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <div class="footer-col">
+          <h4 class="footer-heading">Explore</h4>
+          <ul> 
+            <li><a href="#what-is-a-workflow">AI Workflows 101</a></li>
+            <li><a href="#case-studies">Case Studies</a></li>
+            <li><a href="#philosophy">Philosophy</a></li>
+            <li><a href="#contact">Quick Brief</a></li>
+          </ul>
+        </div>
+
+                <div class="footer-col">
+          <h4 class="footer-heading">Get in Touch</h4>
+          <ul>
+            <li><a href="mailto:hello@agencyandloop.co.nz">hello@agencyandloop.co.nz</a></li>
+            <li><a href="tel:+64220455801">0220 455 801</a></li>
+            <li><span>Whāingaroa / Raglan, NZ</span></li>
+            <li><span>In-person coffee catch-ups available</span></li>
+          </ul>
+        </div>
+
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Agency &amp; Loop. Built in Raglan, New Zealand.</p>
+      <p class="footer-note">Human sign-off built into every workflow.</p>
+    </div>
+  </footer>
+
+
+    <!-- Case Study Walkthrough & Live Sandbox Lightbox Modal -->
+  <div
+    class="lightbox"
+    id="case-study-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    hidden
+  >
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog" role="document">
+      <div class="lightbox-bar">
+        <div class="lightbox-meta">
+          <span class="lightbox-tag" id="lightbox-tag"></span>
+          <h3 class="lightbox-title" id="lightbox-title">Workflow Walkthrough</h3>
+        </div>
+        <div class="lightbox-controls">
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="lightbox-external"
+            id="lightbox-external"
+          >
+            Open in new tab
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M6.5 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3" />
+              <path d="M9.5 2.5h4v4" />
+              <path d="M13.5 2.5 7 9" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="lightbox-close"
+            id="lightbox-close"
+            aria-label="Close walkthrough modal"
+            data-lightbox-close
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <div class="lightbox-loader" id="lightbox-loader" aria-hidden="true">
+          Loading walkthrough&hellip;
+        </div>
+        <iframe
+          class="lightbox-frame"
+          id="lightbox-frame"
+          title="Case study workflow walkthrough"
+          src="about:blank"
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <!-- Walkthrough <-> Live Sandbox Switcher Footer -->
+      <div class="lightbox-footer" id="lightbox-footer">
+        <span class="lightbox-footer-hint" id="lightbox-footer-hint">Want to test this workflow yourself?</span>
+        <button type="button" class="lightbox-sandbox-btn" id="lightbox-mode-toggle">
+          <span id="lightbox-mode-label">Try Live Sandbox &rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* Mobile Navigation Drawer */
+      const toggle = document.getElementById('nav-toggle');
+      const nav = document.getElementById('primary-nav');
+
+      if (toggle && nav) {
+        function setMenuState(isOpen) {
+          toggle.setAttribute('aria-expanded', String(isOpen));
+          toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+          nav.classList.toggle('is-open', isOpen);
+        }
+
+        toggle.addEventListener('click', function () {
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          setMenuState(!expanded);
+        });
+
+        nav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMenuState(false);
+          });
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+            setMenuState(false);
+            toggle.focus();
+          }
+        });
+
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 860 && nav.classList.contains('is-open')) {
+            setMenuState(false);
+          }
+        });
+      }
+
+      /* Case Study Walkthrough + Live Sandbox Lightbox Modal */
+      const lightbox = document.getElementById('case-study-lightbox');
+      const frame = document.getElementById('lightbox-frame');
+      const titleEl = document.getElementById('lightbox-title');
+      const tagEl = document.getElementById('lightbox-tag');
+      const externalEl = document.getElementById('lightbox-external');
+      const closeBtn = document.getElementById('lightbox-close');
+      const loaderEl = document.getElementById('lightbox-loader');
+      const footerEl = document.getElementById('lightbox-footer');
+      const footerHintEl = document.getElementById('lightbox-footer-hint');
+      const modeToggleBtn = document.getElementById('lightbox-mode-toggle');
+      const modeLabelEl = document.getElementById('lightbox-mode-label');
+      const triggers = document.querySelectorAll('[data-lightbox-trigger]');
+
+      if (!lightbox || !frame || !triggers.length) return;
+
+      let lastTrigger = null;
+      let currentStudy = {
+        title: '',
+        walkthroughHref: '',
+        sandboxHref: '',
+        isSandbox: false
+      };
+
+      function loadFrameSource(url, loadingText) {
+        lightbox.classList.add('is-loading');
+        loaderEl.textContent = loadingText;
+        loaderEl.hidden = false;
+        externalEl.setAttribute('href', url);
+        frame.setAttribute('src', url);
+      }
+
+      function updateFooterMode() {
+        if (!currentStudy.sandboxHref) {
+          footerEl.hidden = true;
+          return;
+        }
+        footerEl.hidden = false;
+
+        if (currentStudy.isSandbox) {
+          titleEl.textContent = currentStudy.title + ' — Live Sandbox';
+          footerHintEl.textContent = 'Testing live read-only workflow sandbox';
+          modeLabelEl.textContent = '← Back to Walkthrough';
+          modeToggleBtn.classList.add('is-back');
+        } else {
+          titleEl.textContent = currentStudy.title;
+          footerHintEl.textContent = 'Want to test this workflow yourself?';
+          modeLabelEl.textContent = 'Try Live Sandbox →';
+          modeToggleBtn.classList.remove('is-back');
+        }
+      }
+
+      function openLightbox(trigger) {
+        const href = trigger.getAttribute('href');
+        const sandboxHref = trigger.getAttribute('data-sandbox-src') || '';
+        const title = trigger.getAttribute('data-study-title') || 'Workflow Walkthrough';
+        const tag = trigger.getAttribute('data-study-tag') || '';
+
+        lastTrigger = trigger;
+        currentStudy = {
+          title: title,
+          walkthroughHref: href,
+          sandboxHref: sandboxHref,
+          isSandbox: false
+        };
+
+        tagEl.textContent = tag;
+        tagEl.hidden = !tag;
+        frame.setAttribute('title', title + ' - Interactive walkthrough');
+        updateFooterMode();
+
+        lightbox.hidden = false;
+        document.body.classList.add('lightbox-open');
+
+        requestAnimationFrame(function () {
+          lightbox.classList.add('is-open');
+        });
+
+        loadFrameSource(href, 'Loading walkthrough…');
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        if (lightbox.hidden) return;
+
+        lightbox.classList.remove('is-open');
+        document.body.classList.remove('lightbox-open');
+
+        window.setTimeout(function () {
+          if (!lightbox.classList.contains('is-open')) {
+            lightbox.hidden = true;
+            frame.setAttribute('src', 'about:blank');
+            currentStudy.isSandbox = false;
+          }
+        }, 220);
+
+        if (lastTrigger) {
+          lastTrigger.focus();
+          lastTrigger = null;
+        }
+      }
+
+      if (modeToggleBtn) {
+        modeToggleBtn.addEventListener('click', function () {
+          if (!currentStudy.sandboxHref) return;
+          currentStudy.isSandbox = !currentStudy.isSandbox;
+          updateFooterMode();
+
+          if (currentStudy.isSandbox) {
+            loadFrameSource(currentStudy.sandboxHref, 'Connecting to live sandbox…');
+          } else {
+            loadFrameSource(currentStudy.walkthroughHref, 'Loading walkthrough…');
+          }
+        });
+      }
+
+      frame.addEventListener('load', function () {
+        if (frame.getAttribute('src') !== 'about:blank') {
+          lightbox.classList.remove('is-loading');
+          loaderEl.hidden = true;
+        }
+      });
+
+      triggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+            return;
+          }
+          event.preventDefault();
+          openLightbox(trigger);
+        });
+      });
+
+      lightbox.querySelectorAll('[data-lightbox-close]').forEach(function (el) {
+        el.addEventListener('click', closeLightbox);
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !lightbox.hidden) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+
+    <script>
+    (function () {
+      /* Interactive Quick Brief Pill Selector */
+      const WEB3FORMS_KEY = '0a6ae198-7384-432f-9f71-4d3b94e18bd6';
+      const WEB3FORMS_ENDPOINT = 'https://' + 'api.' + 'web3forms.com' + '/submit';
+
+      const SOLUTION_LIBRARY = {
+        quotes: {
+          title: 'Quote & Booking Drafts',
+          desc: 'Incoming inquiries are checked against your own price list and saved as ready-to-review Gmail drafts—flagging unusual jobs for your sign-off.',
+          tools: ['Gmail', 'Google Docs Price List']
+        },
+        invoices: {
+          title: 'Invoice Follow-Ups',
+          desc: 'Unpaid invoices automatically trigger polite, pre-written follow-up drafts in your inbox so nothing slips through the cracks.',
+          tools: ['Gmail', 'Accounting / Sheets']
+        },
+        jobsheets: {
+          title: 'Job Sheets From Emails',
+          desc: 'Messy customer emails and photos are turned into clean, structured job cards with addresses and site details ready for your crew.',
+          tools: ['Gmail', 'Google Sheets / Calendar']
+        },
+        checkins: {
+          title: 'Gate Check-Ins & Access Codes',
+          desc: 'Guests scan a QR code and pay online—automatically assigning an open bay and releasing the current gate PIN only once payment clears.',
+          tools: ['QR Form', 'Stripe', 'Google Sheets']
+        },
+        rosters: {
+          title: 'Cleaner & Staff Shift Rosters',
+          desc: 'Confirmed bookings automatically generate weekly turnover checklists and send updated shift summaries straight to your team’s phones.',
+          tools: ['Calendar', 'Google Sheets', 'Phone / SMS']
+        },
+        schedule: {
+          title: 'Schedule & Weather Updates',
+          desc: 'Forecast or booking changes prepare batch reschedule or refund drafts for every affected guest—waiting for your one-click approval.',
+          tools: ['Live Forecast', 'Gmail Drafts', 'Phone Alert']
+        },
+        alerts: {
+          title: 'Morning Overdue & Task Alerts',
+          desc: 'A concise daily briefing lands on your phone before work starts, highlighting overdue checkouts, missing details, or today’s priorities.',
+          tools: ['Google Sheets', 'Phone / Slack']
+        },
+        reviews: {
+          title: 'Google Review Requests',
+          desc: 'Completed jobs or stays trigger a friendly, personal thank-you draft with your direct Google review link—building local word-of-mouth.',
+          tools: ['Gmail', 'Google Business']
+        },
+        double: {
+          title: 'Eliminating App Double-Handling',
+          desc: 'Details entered once in your inbox, form, or calendar sync automatically across your spreadsheets so you never type the same info twice.',
+          tools: ['Your Existing Tools']
+        }
+      };
+
+      const chosen = new Set();
+      const pillButtons = document.querySelectorAll('.qb-pill-opt');
+      const pickCounter = document.getElementById('pickCounter');
+      const footerHint = document.getElementById('footerHint');
+      const createBriefBtn = document.getElementById('createBriefBtn');
+
+      const stepSelect = document.getElementById('stepSelect');
+      const stepPreview = document.getElementById('stepPreview');
+      const stepSent = document.getElementById('stepSent');
+
+      if (!pillButtons.length || !createBriefBtn) return;
+
+      function updateUI() {
+        const n = chosen.size;
+        if (pickCounter) {
+          pickCounter.textContent = `${n} picked`;
+          pickCounter.classList.toggle('active', n > 0);
+        }
+        createBriefBtn.disabled = n === 0;
+        if (footerHint) {
+          footerHint.textContent = n === 0
+            ? 'Pick as many as you like'
+            : `${n} selected — click Create Brief to preview`;
+        }
+      }
+
+      pillButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.dataset.key;
+          const isSelected = chosen.has(key);
+          if (isSelected) {
+            chosen.delete(key);
+            btn.classList.remove('selected');
+            btn.setAttribute('aria-pressed', 'false');
+          } else {
+            chosen.add(key);
+            btn.classList.add('selected');
+            btn.setAttribute('aria-pressed', 'true');
+          }
+          updateUI();
+        });
+      });
+
+      function goToStep(stepEl) {
+        [stepSelect, stepPreview, stepSent].forEach(function (s) {
+          if (s) s.classList.remove('active');
+        });
+        if (stepEl) stepEl.classList.add('active');
+      }
+
+      createBriefBtn.addEventListener('click', function () {
+        const listEl = document.getElementById('previewList');
+        const toolsEl = document.getElementById('previewTools');
+        if (listEl) listEl.innerHTML = '';
+
+        const toolsSet = new Set();
+        chosen.forEach(function (key) {
+          const entry = SOLUTION_LIBRARY[key];
+          if (!entry) return;
+          if (listEl) {
+            const li = document.createElement('li');
+            li.innerHTML = `<strong>${entry.title}:</strong> ${entry.desc}`;
+            listEl.appendChild(li);
+          }
+          entry.tools.forEach(function (t) { toolsSet.add(t); });
+        });
+
+        if (toolsEl) {
+          toolsEl.innerHTML = '<span>Connects:</span>' +
+            Array.from(toolsSet).map(function (t) { return `<span class="qb-tool-tag">${t}</span>`; }).join('');
+        }
+
+        goToStep(stepPreview);
+      });
+
+      const backBtn = document.getElementById('backToPills');
+      if (backBtn) {
+        backBtn.addEventListener('click', function () { goToStep(stepSelect); });
+      }
+
+      const briefForm = document.getElementById('briefForm');
+      if (briefForm) {
+        briefForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const sendBtn = document.getElementById('sendBriefBtn');
+          const sendLabel = document.getElementById('sendBtnLabel');
+          const formError = document.getElementById('formError');
+          const name = document.getElementById('senderName').value.trim();
+          const contact = document.getElementById('senderContact').value.trim();
+          const note = document.getElementById('senderNote').value.trim();
+
+          if (!name || !contact) {
+            if (formError) {
+              formError.textContent = 'Please enter your name and email or mobile number.';
+              formError.style.display = 'block';
+            }
+            return;
+          }
+
+          if (formError) formError.style.display = 'none';
+          if (sendBtn) sendBtn.disabled = true;
+          if (sendLabel) sendLabel.textContent = 'Sending...';
+
+          const payload = {
+            access_key: WEB3FORMS_KEY,
+            subject: `New Agency & Loop Quick Brief from ${name}`,
+            from_name: 'Agency & Loop Website',
+            ab_variant: window.AL_VARIANT || 'A',
+            name: name,
+            contact: contact,
+            note: note || 'None provided',
+            selected_areas: Array.from(chosen).map(function (k) { return SOLUTION_LIBRARY[k].title; }).join(', '),
+            solution_preview: Array.from(chosen).map(function (k) {
+              return `${SOLUTION_LIBRARY[k].title}: ${SOLUTION_LIBRARY[k].desc}`;
+            }).join('\n\n')
+          };
+
+          try {
+            const res = await fetch(WEB3FORMS_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+
+            if (result.success) {
+              const sentTitle = document.getElementById('sentTitle');
+              if (sentTitle) sentTitle.textContent = `Thanks ${name.split(' ')[0]} — your brief is on its way!`;
+              goToStep(stepSent);
+            } else if (formError) {
+              formError.textContent = result.message || 'Could not send brief — double-check your Web3Forms Access Key.';
+              formError.style.display = 'block';
+            }
+          } catch (err) {
+            if (formError) {
+              formError.textContent = 'Network error sending brief. Please try again.';
+              formError.style.display = 'block';
+            }
+          } finally {
+            if (sendBtn) sendBtn.disabled = false;
+            if (sendLabel) sendLabel.textContent = 'Send Brief';
+          }
+        });
+      }
+
+      const startOverBtn = document.getElementById('startOverBtn');
+      if (startOverBtn) {
+        startOverBtn.addEventListener('click', function () {
+          chosen.clear();
+          pillButtons.forEach(function (b) {
+            b.classList.remove('selected');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          if (briefForm) briefForm.reset();
+          updateUI();
+          goToStep(stepSelect);
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      /* What Is a Workflow? Interactive Panning Explainer */
+      const viewport = document.getElementById('wfViewport');
+      const stage = document.getElementById('wfPanStage');
+      const rings = document.querySelectorAll('.node-ring');
+      const cards = document.querySelectorAll('.wf-step-pill');
+      const statusText = document.getElementById('wfStatusText');
+      const replayBtn = document.getElementById('wfReplayBtn');
+
+      if (!viewport || !stage || !rings.length) return;
+
+      const STEP_LABELS = [
+        '1. Customer email arrives — kicking off the workflow automatically...',
+        '2. Checking your Google Doc price list & rules...',
+        '3. Saving a ready-to-review reply in your Gmail Drafts...',
+        '4. Pinging your phone so you stay 100% in control ✓'
+      ];
+
+      let timers = [];
+
+      function getPanOffset(stepIndex) {
+        const vw = viewport.clientWidth;
+        const sw = stage.scrollWidth + 72;
+        const maxPan = Math.max(0, sw - vw);
+        return -Math.round((maxPan / 3) * stepIndex);
+      }
+
+      function playExplainer() {
+        timers.forEach(function (t) { clearTimeout(t); });
+        timers = [];
+
+        rings.forEach(function (r) { r.classList.remove('running', 'done'); });
+        cards.forEach(function (c) { c.classList.remove('active'); });
+        stage.style.transform = 'translateX(0px)';
+
+        for (let i = 0; i < 4; i++) {
+          timers.push(setTimeout(function () {
+            stage.style.transform = `translateX(${getPanOffset(i)}px)`;
+            cards.forEach(function (c, idx) { c.classList.toggle('active', idx === i); });
+            if (statusText) statusText.textContent = STEP_LABELS[i];
+
+            if (i > 0) {
+              rings[i - 1].classList.remove('running');
+              rings[i - 1].classList.add('done');
+            }
+            rings[i].classList.add('running');
+          }, i * 1700));
+        }
+
+        timers.push(setTimeout(function () {
+          rings[3].classList.remove('running');
+          rings[3].classList.add('done');
+        }, 4 * 1700));
+
+        timers.push(setTimeout(playExplainer, 4 * 1700 + 2600));
+      }
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', playExplainer);
+      }
+      playExplainer();
+    })();
+
+          /* Active Rounded Pill Border on Nav Click */
+      const navLinks = document.querySelectorAll('.nav-pill-list a');
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.forEach(function (item) {
+            item.classList.remove('is-active');
+          });
+          link.classList.add('is-active');
+        });
+      });
+exports
+  </script>
+    
+  <script>
+    (function () {
+      const variant = window.AL_VARIANT || 'A';
+      const subcopyEl = document.getElementById('hero-subcopy');
+      const imgEl = document.getElementById('hero-image');
+
+      if (variant === 'B') {
+        if (subcopyEl) {
+          subcopyEl.textContent =
+            'Agency & Loop builds sensible, reliable workflows that take repetitive admin off your plate. No flashy tech talk, no bloated new software, and clear human sign-off on every step—just a calmer, smoother rhythm to your working week.';
+        }
+        if (imgEl) {
+          imgEl.src = 'images/hero-calm-flow.png';
+          imgEl.alt = 'Calm rhythmic architectural waves representing smooth, structured business workflows';
+        }
+      }
+
+      function trackEvent(eventName, extraParams) {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, Object.assign({ ab_variant: variant }, extraParams || {}));
+        }
+      }
+
+      // 1. Track Hero Impression
+      trackEvent('hero_view');
+
+      // 2. Track Engaged Scroll (when visitor reaches Case Studies)
+      const caseSection = document.getElementById('case-studies');
+      if (caseSection && 'IntersectionObserver' in window) {
+        let scrollTracked = false;
+        const observer = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting && !scrollTracked) {
+            scrollTracked = true;
+            trackEvent('engaged_scroll');
+            observer.disconnect();
+          }
+        }, { threshold: 0.25 });
+        observer.observe(caseSection);
+      }
+
+      // 3. Track Quick Brief Preview & Submit clicks
+      const createBriefBtn = document.getElementById('createBriefBtn');
+      if (createBriefBtn) {
+        createBriefBtn.addEventListener('click', function () {
+          trackEvent('quick_brief_preview');
+        });
+      }
+
+      const briefForm = document.getElementById('briefForm');
+      if (briefForm) {
+        briefForm.addEventListener('submit', function () {
+          trackEvent('quick_brief_submit');
+        });
+      }
+    })();
+  </script>
+
+
+</body>
+</html>
