@@ -22,6 +22,31 @@
 <link rel="shortcut icon" href="images/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
+  <!-- Google Analytics 4 + Early A/B Variant Assignment -->
+  <script async src="https://googletagmanager.com"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var urlV = (params.get('v') || '').toUpperCase();
+      var storedV = localStorage.getItem('al_ab_variant');
+      var variant = (urlV === 'A' || urlV === 'B') ? urlV
+                  : (storedV === 'A' || storedV === 'B') ? storedV
+                  : (Math.random() < 0.5 ? 'A' : 'B');
+      localStorage.setItem('al_ab_variant', variant);
+      window.AL_VARIANT = variant;
+      document.documentElement.setAttribute('data-variant', variant);
+    })();
+
+    gtag('config', 'G-BMJXTTQ2NT', {
+      custom_map: { 'dimension1': 'ab_variant' },
+      ab_variant: window.AL_VARIANT
+    });
+  </script>
+
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -74,9 +99,10 @@
           <h1 id="hero-heading" class="hero-title">
             Straight-up AI Workflows for local Raglan businesss
           </h1>
-          <p class="hero-description">
+          <p class="hero-description" id="hero-subcopy">
             I'm Matt - a Raglan designer building sensible, reliable AI workflows for local operators. No flashy tech talk or locking you into new apps - just less paperwork at the end of the day.
           </p>
+
           <div class="hero-mobile-cta">
             <a href="#contact" class="btn btn-primary">Start a Conversation</a>
           </div>
@@ -85,11 +111,12 @@
         <figure class="hero-media">
           <div class="hero-portrait">
             <img
-              src="images/hero-visual2.png"
+              src="images/hero-calm-flow.png"
               alt="Founder of Agency &amp; Loop smiling warmly outdoors in Raglan"
               width="900"
               height="1200"
               class="hero-portrait-img"
+              id="hero-image"
               loading="eager"
               decoding="async"
             >
@@ -1176,6 +1203,62 @@
 exports
   </script>
     
+  <script>
+    (function () {
+      const variant = window.AL_VARIANT || 'A';
+      const subcopyEl = document.getElementById('hero-subcopy');
+      const imgEl = document.getElementById('hero-image');
+
+      if (variant === 'B') {
+        if (subcopyEl) {
+          subcopyEl.textContent =
+            'Agency & Loop builds sensible, reliable workflows that take repetitive admin off your plate. No flashy tech talk, no bloated new software, and clear human sign-off on every step—just a calmer, smoother rhythm to your working week.';
+        }
+        if (imgEl) {
+          imgEl.src = 'images/hero-calm-flow.png';
+          imgEl.alt = 'Calm rhythmic architectural waves representing smooth, structured business workflows';
+        }
+      }
+
+      function trackEvent(eventName, extraParams) {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, Object.assign({ ab_variant: variant }, extraParams || {}));
+        }
+      }
+
+      // 1. Track Hero Impression
+      trackEvent('hero_view');
+
+      // 2. Track Engaged Scroll (when visitor reaches Case Studies)
+      const caseSection = document.getElementById('case-studies');
+      if (caseSection && 'IntersectionObserver' in window) {
+        let scrollTracked = false;
+        const observer = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting && !scrollTracked) {
+            scrollTracked = true;
+            trackEvent('engaged_scroll');
+            observer.disconnect();
+          }
+        }, { threshold: 0.25 });
+        observer.observe(caseSection);
+      }
+
+      // 3. Track Quick Brief Preview & Submit clicks
+      const createBriefBtn = document.getElementById('createBriefBtn');
+      if (createBriefBtn) {
+        createBriefBtn.addEventListener('click', function () {
+          trackEvent('quick_brief_preview');
+        });
+      }
+
+      const briefForm = document.getElementById('briefForm');
+      if (briefForm) {
+        briefForm.addEventListener('submit', function () {
+          trackEvent('quick_brief_submit');
+        });
+      }
+    })();
+  </script>
 
 
 </body>
